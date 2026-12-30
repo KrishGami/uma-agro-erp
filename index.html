@@ -1,0 +1,2636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Uma Agro Industries — Peanut Seed Rate & Inventory ERP</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            agro: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              200: '#A7F3D0',
+              500: '#10B981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065F46',
+              900: '#064E3B',
+              950: '#022C22',
+            },
+            peanut: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              200: '#FDE68A',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #F6F5F0;
+      color: #1C1917;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #D6D3D1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A8A29E; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #E7E5E4;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #065F46;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    .glass-card {
+      background: #FFFFFF;
+      border: 1px solid #E7E5E4;
+      box-shadow: 0 1px 3px rgba(28, 25, 23, 0.04), 0 4px 12px rgba(28, 25, 23, 0.02);
+    }
+    .nav-active-desktop {
+      background: linear-gradient(135deg, #065F46 0%, #047857 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.22);
+    }
+    .nav-active-mobile {
+      color: #065F46;
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .pill-active {
+      background-color: #065F46;
+      color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(6, 95, 70, 0.25);
+    }
+    .pill-inactive {
+      background-color: transparent;
+      color: #57534E;
+    }
+    .pill-inactive:hover {
+      color: #1C1917;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row overflow-x-hidden">
+
+  <!-- Desktop Sidebar -->
+  <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-[#063A2C] text-stone-100 z-30 border-r border-emerald-950/50">
+    <!-- Brand Header -->
+    <div class="px-5 py-6 border-b border-emerald-800/40 flex items-center gap-3">
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shrink-0">
+        <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 5C13.5 5 11 8.5 11 12.2C11 14.5 12.2 16.4 13.5 17.8C12 19.3 10.5 21.3 10.5 24C10.5 28.2 13.8 31 18 31C22.2 31 25.5 28.2 25.5 24C25.5 21.3 24 19.3 22.5 17.8C23.8 16.4 25 14.5 25 12.2C25 8.5 22.5 5 18 5Z" fill="#063A2C" stroke="#FFFBEB" stroke-width="2"/>
+          <circle cx="18" cy="12" r="2.2" fill="#FDE68A"/>
+          <circle cx="18" cy="23.5" r="2.8" fill="#FDE68A"/>
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <h1 class="text-base font-bold tracking-tight text-white truncate">Uma Agro</h1>
+        <p class="text-[11px] font-medium text-emerald-200/80 uppercase tracking-wider truncate">Industries ERP</p>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 px-3 py-5 space-y-1.5 overflow-y-auto" id="desktop-nav">
+      <button type="button" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100/80 hover:bg-emerald-900/60 hover:text-white">
+        <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" data-tab="calculator" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100/80 hover:bg-emerald-900/60 hover:text-white">
+        <i data-lucide="calculator" class="w-4 h-4 shrink-0"></i>
+        <span>Seed Rate Calculator</span>
+      </button>
+      <button type="button" data-tab="purchases" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100/80 hover:bg-emerald-900/60 hover:text-white">
+        <i data-lucide="package-plus" class="w-4 h-4 shrink-0"></i>
+        <span>Purchase Inventory</span>
+      </button>
+      <button type="button" data-tab="sales" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100/80 hover:bg-emerald-900/60 hover:text-white">
+        <i data-lucide="trending-up" class="w-4 h-4 shrink-0"></i>
+        <span>Sales & Dispatch</span>
+      </button>
+      <button type="button" data-tab="reports" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100/80 hover:bg-emerald-900/60 hover:text-white">
+        <i data-lucide="file-bar-chart-2" class="w-4 h-4 shrink-0"></i>
+        <span>Reports & Backup</span>
+      </button>
+    </nav>
+
+    <!-- Live Stock Mini Pill in Sidebar -->
+    <div class="p-4 m-3 rounded-xl bg-emerald-950/70 border border-emerald-800/40 space-y-1.5">
+      <div class="flex items-center justify-between text-[11px] text-emerald-200/80 uppercase tracking-wider">
+        <span>Live Stock Pool</span>
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      </div>
+      <div class="flex items-baseline justify-between">
+        <span class="text-[11px] text-emerald-200/70">Pure Grade</span>
+        <span class="text-base font-bold text-white tabular-nums" id="sidebar-stock-kg">0.00 kg</span>
+      </div>
+      <div class="flex items-baseline justify-between">
+        <span class="text-[11px] text-emerald-200/70">Kapchi Fada</span>
+        <span class="text-xs font-bold text-amber-300 tabular-nums" id="sidebar-kapchi-kg">0.00 kg</span>
+      </div>
+      <div class="pt-1.5 border-t border-emerald-800/50 flex items-baseline justify-between">
+        <span class="text-[10px] text-emerald-200/70 uppercase">Total Value</span>
+        <span class="text-xs font-extrabold text-emerald-300 tabular-nums" id="sidebar-stock-val">₹0</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden sticky top-0 z-30 bg-[#063A2C] text-white px-4 py-3 flex items-center justify-between shadow-md">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shrink-0">
+        <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 5C13.5 5 11 8.5 11 12.2C11 14.5 12.2 16.4 13.5 17.8C12 19.3 10.5 21.3 10.5 24C10.5 28.2 13.8 31 18 31C22.2 31 25.5 28.2 25.5 24C25.5 21.3 24 19.3 22.5 17.8C23.8 16.4 25 14.5 25 12.2C25 8.5 22.5 5 18 5Z" fill="#063A2C" stroke="#FFFBEB" stroke-width="2"/>
+          <circle cx="18" cy="12" r="2.2" fill="#FDE68A"/>
+          <circle cx="18" cy="23.5" r="2.8" fill="#FDE68A"/>
+        </svg>
+      </div>
+      <div>
+        <div class="text-sm font-bold leading-tight">Uma Agro Industries</div>
+        <div class="text-[10px] text-emerald-200/80 uppercase tracking-wider">Peanut Processing ERP</div>
+      </div>
+    </div>
+    <div class="text-right">
+      <div class="text-[10px] text-emerald-200/80 uppercase">Pure / Kapchi</div>
+      <div class="text-xs font-bold text-amber-300 tabular-nums" id="mobile-header-stock">0 / 0 kg</div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 lg:ml-64 pb-24 lg:pb-10 min-w-0">
+    <!-- Top Desktop Sub-bar -->
+    <div class="hidden lg:flex items-center justify-between px-8 py-4 bg-white/80 backdrop-blur-md border-b border-stone-200 sticky top-0 z-20">
+      <div>
+        <h2 class="text-lg font-bold text-stone-900" id="page-title">Dashboard Overview</h2>
+        <p class="text-xs text-stone-500" id="page-subtitle">Real-time peanut processing padtar, lot inventory & sales profit</p>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="quick-add-purchase-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-agro-800 hover:bg-agro-900 text-white text-xs font-semibold shadow-sm transition-colors">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          Add Purchase Lot
+        </button>
+        <button type="button" id="quick-add-sale-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm transition-colors">
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          Record Sale
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 lg:py-7">
+
+      <!-- ==================== TAB 1: DASHBOARD ==================== -->
+      <section id="view-dashboard" class="tab-view fade-in space-y-6">
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Pure Grade In Stock</span>
+              <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                <i data-lucide="boxes" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <div class="text-2xl font-extrabold text-stone-900 tabular-nums" id="kpi-rem-pure-kg">0.00 kg</div>
+            <div class="mt-2 flex items-center justify-between text-xs text-stone-500">
+              <span>Kapchi Stock: <strong class="text-amber-700 tabular-nums" id="kpi-rem-kapchi-kg">0 kg</strong></span>
+              <span class="text-emerald-700 font-semibold tabular-nums" id="kpi-rem-val">₹0</span>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Weighted Avg Padtar</span>
+              <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+                <i data-lucide="indian-rupee" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <div class="text-2xl font-extrabold text-stone-900 tabular-nums" id="kpi-avg-padtar">₹0.00<span class="text-sm font-medium text-stone-400">/kg</span></div>
+            <div class="mt-2 text-xs text-stone-500">
+              Across <strong class="text-stone-700" id="kpi-total-lots">0 lots</strong> (<span id="kpi-total-man" class="tabular-nums">0</span> Man raw)
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Total Sales Revenue</span>
+              <span class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+                <i data-lucide="receipt" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <div class="text-2xl font-extrabold text-stone-900 tabular-nums" id="kpi-total-revenue">₹0</div>
+            <div class="mt-2 text-xs text-stone-500">
+              Sold: <strong class="text-stone-700 tabular-nums" id="kpi-sold-kg">0 kg</strong> (<span id="kpi-sales-count">0</span> dispatches)
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Net Profit / Loss</span>
+              <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                <i data-lucide="trending-up" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <div class="text-2xl font-extrabold tabular-nums" id="kpi-net-profit">₹0</div>
+            <div class="mt-2 text-xs text-stone-500">
+              Overall Margin: <strong id="kpi-profit-margin" class="tabular-nums">0.0%</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Quick Action Strip -->
+        <div class="grid grid-cols-2 gap-3 lg:hidden">
+          <button type="button" id="mobile-quick-purchase" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-agro-800 text-white text-xs font-semibold shadow-sm">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            Add Purchase Lot
+          </button>
+          <button type="button" id="mobile-quick-sale" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-amber-600 text-white text-xs font-semibold shadow-sm">
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            Record Sale
+          </button>
+        </div>
+
+        <!-- Analytics Filter Bar (Product: Pure Grade / Kapchi Fada / Both + Timeframe: Day / Week / Month / Year) -->
+        <div class="glass-card rounded-2xl p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-400 mr-1">Product:</span>
+            <div class="inline-flex p-1 rounded-xl bg-stone-100" id="dash-product-filter">
+              <button type="button" data-prod="pure" class="dash-prod-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all pill-active">Pure Grade</button>
+              <button type="button" data-prod="kapchi" class="dash-prod-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all pill-inactive">Kapchi Fada</button>
+              <button type="button" data-prod="both" class="dash-prod-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all pill-inactive">Both (Total Seeds)</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-400 mr-1">Period:</span>
+            <div class="inline-flex p-1 rounded-xl bg-stone-100" id="dash-period-filter">
+              <button type="button" data-period="day" class="dash-period-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all pill-active">Day</button>
+              <button type="button" data-period="week" class="dash-period-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all pill-inactive">Week</button>
+              <button type="button" data-period="month" class="dash-period-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all pill-inactive">Month</button>
+              <button type="button" data-period="year" class="dash-period-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all pill-inactive">Year</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-stone-900" id="chart-flow-title">Day-Wise Stock Flow (Pure Grade kg)</h3>
+                <p class="text-xs text-stone-500" id="chart-flow-sub">Purchased vs Sold vs Remaining grouped by day</p>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-agro-50 text-agro-800 whitespace-nowrap" id="chart-flow-badge">Pure Grade • Day</span>
+            </div>
+            <div class="relative h-64">
+              <canvas id="chart-stock-flow"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-stone-900" id="chart-trend-title">Avg Final Padtar Trend (₹/kg)</h3>
+                <p class="text-xs text-stone-500" id="chart-trend-sub">Weighted cost trend across selected period</p>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 whitespace-nowrap">₹/kg</span>
+            </div>
+            <div class="relative h-64">
+              <canvas id="chart-padtar-trend"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Date-Wise Stock & Recent Sales -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-stone-900">Date-Wise Active Stock (Pure & Kapchi)</h3>
+              <button type="button" data-goto="purchases" class="goto-btn text-xs font-semibold text-agro-700 hover:text-agro-900">View All →</button>
+            </div>
+            <div id="dashboard-date-stock-list" class="space-y-3"></div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-stone-900">Recent Dispatches / Sales</h3>
+              <button type="button" data-goto="sales" class="goto-btn text-xs font-semibold text-amber-700 hover:text-amber-900">View All →</button>
+            </div>
+            <div id="dashboard-recent-sales" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: SEED RATE CALCULATOR ==================== -->
+      <section id="view-calculator" class="tab-view hidden fade-in space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left Column: Inputs -->
+          <div class="lg:col-span-5 glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-3.5">
+              <div>
+                <h3 class="text-base font-bold text-stone-900">Seed Rate & Padtar Inputs</h3>
+                <p class="text-xs text-stone-500">Any Utaro (out of 200g sample) • 1 Man = 20 kg</p>
+              </div>
+              <button type="button" id="calc-reset-btn" class="text-xs font-medium text-stone-500 hover:text-stone-800 px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 transition-colors">Reset</button>
+            </div>
+
+            <!-- Input 1: Rate of 20kg -->
+            <div>
+              <label for="calc-rate20" class="block text-xs font-semibold text-stone-700 mb-1.5">1. Rate of 20 kg (1 Man) — ₹</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 font-bold text-sm">₹</span>
+                <input type="number" id="calc-rate20" value="1450" min="1" step="1" class="w-full pl-8 pr-16 py-3 rounded-xl border border-stone-300 focus:border-agro-600 focus:ring-2 focus:ring-agro-100 outline-none text-base font-bold text-stone-900 tabular-nums" />
+                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-stone-400">/ 20kg</span>
+              </div>
+              <div class="mt-1.5 flex items-center justify-between text-xs text-stone-500">
+                <span>Raw Per Kg Rate:</span>
+                <span class="font-bold text-stone-800 tabular-nums" id="calc-raw-per-kg">₹72.50 / kg</span>
+              </div>
+            </div>
+
+            <!-- Input 2: Utaro -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="calc-utaro" class="text-xs font-semibold text-stone-700">2. Utaro (Seeds in 200g Sample)</label>
+                <span class="text-xs font-bold text-agro-700 bg-agro-50 px-2 py-0.5 rounded-md tabular-nums" id="calc-utaro-badge">130g (65.0%)</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <input type="range" id="calc-utaro-slider" min="80" max="180" step="0.5" value="130" class="flex-1" />
+                <div class="relative w-24 shrink-0">
+                  <input type="number" id="calc-utaro" value="130" min="10" max="199" step="0.5" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 focus:border-agro-600 focus:ring-2 focus:ring-agro-100 outline-none text-sm font-bold text-stone-900 text-center tabular-nums" />
+                  <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-stone-400">g</span>
+                </div>
+              </div>
+              <!-- Quick Preset Utaro Pills -->
+              <div class="mt-2.5 flex flex-wrap gap-1.5" id="utaro-presets">
+                <button type="button" data-utaro="125" class="preset-utaro-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-agro-100 hover:text-agro-800 transition-colors">125g</button>
+                <button type="button" data-utaro="130" class="preset-utaro-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-agro-100 hover:text-agro-800 transition-colors">130g</button>
+                <button type="button" data-utaro="135" class="preset-utaro-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-agro-100 hover:text-agro-800 transition-colors">135g</button>
+                <button type="button" data-utaro="140" class="preset-utaro-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-agro-100 hover:text-agro-800 transition-colors">140g</button>
+                <button type="button" data-utaro="142" class="preset-utaro-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-agro-100 hover:text-agro-800 transition-colors">142g</button>
+                <button type="button" data-utaro="145" class="preset-utaro-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-agro-100 hover:text-agro-800 transition-colors">145g</button>
+                <button type="button" data-utaro="150" class="preset-utaro-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-agro-100 hover:text-agro-800 transition-colors">150g</button>
+              </div>
+            </div>
+
+            <!-- Input 3: Processing Cost -->
+            <div>
+              <label for="calc-proc" class="block text-xs font-semibold text-stone-700 mb-1.5">3. Processing Cost (₹ / kg)</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 font-bold text-sm">₹</span>
+                <input type="number" id="calc-proc" value="3" min="0" step="0.25" class="w-full pl-8 pr-14 py-3 rounded-xl border border-stone-300 focus:border-agro-600 focus:ring-2 focus:ring-agro-100 outline-none text-base font-bold text-stone-900 tabular-nums" />
+                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-stone-400">/ kg</span>
+              </div>
+            </div>
+
+            <!-- Advanced Kapchi Fada % -->
+            <div class="pt-2 border-t border-stone-100">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-stone-600">Kapchi Fada Ratio (Fixed Standard: 10%)</span>
+                <div class="flex items-center gap-2">
+                  <input type="number" id="calc-kapchi-pct" value="10" min="0" max="50" step="0.5" class="w-16 px-2 py-1 rounded-lg border border-stone-300 text-xs font-bold text-center text-stone-800 tabular-nums" />
+                  <span class="text-xs font-semibold text-stone-500">%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Direct Save to Purchase Inventory Box -->
+            <div class="p-4 rounded-xl bg-agro-50/80 border border-agro-200/80 space-y-3">
+              <div class="flex items-center gap-2 text-xs font-bold text-agro-900">
+                <i data-lucide="package-plus" class="w-4 h-4 text-agro-700"></i>
+                <span>Save Directly to Purchase Inventory</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="calc-save-man" class="block text-[11px] font-semibold text-stone-600 mb-1">Quantity (Man)</label>
+                  <input type="number" id="calc-save-man" value="50" min="0.5" step="0.5" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm font-bold text-stone-900 tabular-nums" />
+                </div>
+                <div>
+                  <label for="calc-save-date" class="block text-[11px] font-semibold text-stone-600 mb-1">Purchase Date</label>
+                  <input type="date" id="calc-save-date" class="w-full px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-xs font-semibold text-stone-900" />
+                </div>
+              </div>
+              <div>
+                <label for="calc-save-party" class="block text-[11px] font-semibold text-stone-600 mb-1">Party / Mandi / Location Name</label>
+                <input type="text" id="calc-save-party" placeholder="e.g. Gondal Yard - Patel Agro" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-xs font-medium text-stone-900" />
+              </div>
+              <button type="button" id="calc-add-to-inv-btn" class="w-full py-2.5 px-4 rounded-xl bg-agro-800 hover:bg-agro-900 text-white text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                Add This Lot to Inventory
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Results & Breakdown -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Hero Final Padtar Card -->
+            <div class="rounded-2xl bg-gradient-to-br from-[#064E3B] via-[#065F46] to-[#047857] text-white p-6 shadow-lg relative overflow-hidden">
+              <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-emerald-100 text-[11px] font-semibold tracking-wide uppercase mb-2">
+                    <span>Final Padtar (With Processing)</span>
+                  </div>
+                  <div class="text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums" id="res-final-padtar">₹118.88<span class="text-lg font-medium text-emerald-200">/kg</span></div>
+                  <p class="text-xs text-emerald-100/80 mt-2">
+                    Pure Grade Base: <strong class="text-white tabular-nums" id="res-pure-rate">₹115.88/kg</strong> + Processing: <strong class="text-amber-300 tabular-nums" id="res-proc-add">₹3.00/kg</strong>
+                  </p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-1 gap-2 sm:text-right bg-black/15 sm:bg-transparent p-3 sm:p-0 rounded-xl">
+                  <div>
+                    <div class="text-[11px] text-emerald-200/80">Pure Grade / Man</div>
+                    <div class="text-lg font-bold text-amber-300 tabular-nums" id="res-pure-kg-hero">11.70 kg</div>
+                  </div>
+                  <div>
+                    <div class="text-[11px] text-emerald-200/80">Kapchi Fada / Man</div>
+                    <div class="text-sm font-bold text-white tabular-nums" id="res-kapchi-hero">1.30 kg (₹94.25)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Visual 20 kg Man Yield Composition Bar -->
+            <div class="glass-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-stone-600">20 kg (1 Man) Yield Breakdown</h4>
+                <span class="text-xs font-semibold text-stone-500 tabular-nums" id="res-seeds-total-lbl">Total Seeds: 13.00 kg (65.0%)</span>
+              </div>
+              <div class="w-full h-5 rounded-full overflow-hidden flex bg-stone-100 shadow-inner">
+                <div id="bar-pure" class="bg-agro-600 h-full transition-all duration-300" style="width: 58.5%"></div>
+                <div id="bar-kapchi" class="bg-amber-500 h-full transition-all duration-300" style="width: 6.5%"></div>
+                <div id="bar-fotra" class="bg-stone-300 h-full transition-all duration-300" style="width: 35%"></div>
+              </div>
+              <div class="mt-3 grid grid-cols-3 gap-2 text-xs">
+                <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                  <div class="flex items-center gap-1.5 text-emerald-800 font-semibold">
+                    <span class="w-2.5 h-2.5 rounded-full bg-agro-600"></span> Pure Grade
+                  </div>
+                  <div class="text-base font-extrabold text-stone-900 mt-1 tabular-nums" id="res-pure-kg">11.70 kg</div>
+                  <div class="text-[11px] text-stone-500 tabular-nums" id="res-pure-pct-of-seeds">90% of seeds</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-100">
+                  <div class="flex items-center gap-1.5 text-amber-800 font-semibold">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Kapchi Fada
+                  </div>
+                  <div class="text-base font-extrabold text-stone-900 mt-1 tabular-nums" id="res-kapchi-kg">1.30 kg</div>
+                  <div class="text-[11px] text-stone-500 tabular-nums" id="res-kapchi-val-small">Value: ₹94.25</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-stone-100/80 border border-stone-200">
+                  <div class="flex items-center gap-1.5 text-stone-700 font-semibold">
+                    <span class="w-2.5 h-2.5 rounded-full bg-stone-400"></span> Fotra (Shell)
+                  </div>
+                  <div class="text-base font-extrabold text-stone-900 mt-1 tabular-nums" id="res-fotra-kg">7.00 kg</div>
+                  <div class="text-[11px] text-stone-500 tabular-nums" id="res-fotra-pct">35.0% (70g/200g)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step-by-Step Formula Ledger -->
+            <div class="glass-card rounded-2xl p-5">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-stone-600 mb-3">Exact Step-by-Step Calculation</h4>
+              <div class="divide-y divide-stone-100 text-xs sm:text-sm">
+                <div class="py-2.5 flex items-center justify-between gap-2">
+                  <span class="text-stone-600">Step 1: Raw Rate per kg (<span class="tabular-nums" id="step-f1">₹1450 ÷ 20</span>)</span>
+                  <span class="font-bold text-stone-900 tabular-nums" id="step-v1">₹72.50 / kg</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-2">
+                  <span class="text-stone-600">Step 2: 200g Sample Split (Seeds / Fotra)</span>
+                  <span class="font-bold text-stone-900 tabular-nums" id="step-v2">130g (65%) / 70g (35%)</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-2">
+                  <span class="text-stone-600">Step 3: Kapchi Fada Credit (<span class="tabular-nums" id="step-f3">₹72.50 × 1.30 kg</span>)</span>
+                  <span class="font-bold text-amber-700 tabular-nums" id="step-v3">₹94.25</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-2">
+                  <span class="text-stone-600">Step 4: Net Pure Grade Cost / Man (<span class="tabular-nums" id="step-f4">₹1450 − ₹94.25</span>)</span>
+                  <span class="font-bold text-stone-900 tabular-nums" id="step-v4">₹1,355.75</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-2">
+                  <span class="text-stone-600">Step 5: Pure Grade Rate / kg (<span class="tabular-nums" id="step-f5">₹1355.75 ÷ 11.70 kg</span>)</span>
+                  <span class="font-bold text-agro-700 tabular-nums" id="step-v5">₹115.88 / kg</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-2 bg-agro-50/60 -mx-5 px-5 rounded-b-xl">
+                  <span class="font-bold text-agro-900">Step 6: Final Padtar (+ Processing ₹<span id="step-f6">3.00</span>)</span>
+                  <span class="font-extrabold text-agro-800 text-base tabular-nums" id="step-v6">₹118.88 / kg</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Utaro Sensitivity Comparison Table -->
+            <div class="glass-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-stone-600">Utaro Sensitivity Matrix</h4>
+                  <p class="text-[11px] text-stone-500">Same 20kg rate across nearby Utaro values (click any row to apply)</p>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left">
+                  <thead>
+                    <tr class="border-b border-stone-200 text-stone-500 uppercase text-[10px]">
+                      <th class="py-2 pr-2">Utaro</th>
+                      <th class="py-2 px-2">Seed %</th>
+                      <th class="py-2 px-2">Pure kg/Man</th>
+                      <th class="py-2 px-2">Pure Rate</th>
+                      <th class="py-2 pl-2 text-right">Final Padtar</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sensitivity-tbody" class="divide-y divide-stone-100 tabular-nums"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: PURCHASE INVENTORY ==================== -->
+      <section id="view-purchases" class="tab-view hidden fade-in space-y-6">
+        <!-- Grand Total Mixed Pool Summary Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="glass-card rounded-xl p-4">
+            <div class="text-[11px] font-semibold uppercase text-stone-500">Total Purchased</div>
+            <div class="text-lg font-extrabold text-stone-900 mt-1 tabular-nums" id="pur-sum-man">0 Man</div>
+            <div class="text-[11px] text-stone-500 tabular-nums" id="pur-sum-raw-kg">0 kg raw</div>
+          </div>
+          <div class="glass-card rounded-xl p-4">
+            <div class="text-[11px] font-semibold uppercase text-stone-500">Total Raw Rakam</div>
+            <div class="text-lg font-extrabold text-stone-900 mt-1 tabular-nums" id="pur-sum-raw-amt">₹0</div>
+            <div class="text-[11px] text-stone-500">Gross Purchase</div>
+          </div>
+          <div class="glass-card rounded-xl p-4">
+            <div class="text-[11px] font-semibold uppercase text-stone-500">Pure Grade Yield</div>
+            <div class="text-lg font-extrabold text-agro-700 mt-1 tabular-nums" id="pur-sum-pure-kg">0 kg</div>
+            <div class="text-[11px] text-stone-500 tabular-nums" id="pur-sum-rem-pure">Rem: 0 kg</div>
+          </div>
+          <div class="glass-card rounded-xl p-4">
+            <div class="text-[11px] font-semibold uppercase text-stone-500">Kapchi Fada Yield</div>
+            <div class="text-lg font-extrabold text-amber-600 mt-1 tabular-nums" id="pur-sum-kapchi-kg">0 kg</div>
+            <div class="text-[11px] text-stone-500 tabular-nums" id="pur-sum-kapchi-val">Rem: 0 kg</div>
+          </div>
+          <div class="col-span-2 lg:col-span-1 glass-card rounded-xl p-4 bg-agro-50/50 border-agro-200">
+            <div class="text-[11px] font-semibold uppercase text-agro-800">Mixed Avg Padtar</div>
+            <div class="text-lg font-extrabold text-agro-900 mt-1 tabular-nums" id="pur-sum-avg-padtar">₹0.00/kg</div>
+            <div class="text-[11px] text-agro-700">All dates weighted</div>
+          </div>
+        </div>
+
+        <!-- Add / Edit Purchase Lot Form Card -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6" id="purchase-form-card">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-agro-100 text-agro-800 flex items-center justify-center">
+                <i data-lucide="package-plus" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-stone-900" id="pur-form-heading">Add New Purchase Lot</h3>
+                <p class="text-xs text-stone-500">Add multiple lots for any date — automatically calculates individual & combined date padtar</p>
+              </div>
+            </div>
+            <button type="button" id="pur-cancel-edit-btn" class="hidden px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold">Cancel Edit</button>
+          </div>
+
+          <form id="purchase-form" class="space-y-4">
+            <input type="hidden" id="pur-edit-id" value="" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5">
+              <div>
+                <label for="pur-date" class="block text-xs font-semibold text-stone-700 mb-1">Date</label>
+                <input type="date" id="pur-date" required class="w-full px-3 py-2.5 rounded-xl border border-stone-300 focus:border-agro-600 focus:ring-2 focus:ring-agro-100 outline-none text-xs font-semibold text-stone-900" />
+              </div>
+              <div class="lg:col-span-2">
+                <label for="pur-party" class="block text-xs font-semibold text-stone-700 mb-1">Party / Village / Mandi Name</label>
+                <input type="text" id="pur-party" required placeholder="e.g. Rajkot APMC - Kisan Traders" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 focus:border-agro-600 focus:ring-2 focus:ring-agro-100 outline-none text-xs font-medium text-stone-900" />
+              </div>
+              <div>
+                <label for="pur-man" class="block text-xs font-semibold text-stone-700 mb-1">Qty (Man / 20kg)</label>
+                <input type="number" id="pur-man" required min="0.5" step="0.5" value="50" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 focus:border-agro-600 focus:ring-2 focus:ring-agro-100 outline-none text-sm font-bold text-stone-900 tabular-nums" />
+              </div>
+              <div>
+                <label for="pur-rate" class="block text-xs font-semibold text-stone-700 mb-1">Rate / 20kg (₹)</label>
+                <input type="number" id="pur-rate" required min="1" step="1" value="1420" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 focus:border-agro-600 focus:ring-2 focus:ring-agro-100 outline-none text-sm font-bold text-stone-900 tabular-nums" />
+              </div>
+              <div>
+                <label for="pur-utaro" class="block text-xs font-semibold text-stone-700 mb-1">Utaro (g/200g)</label>
+                <input type="number" id="pur-utaro" required min="10" max="199" step="0.5" value="135" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 focus:border-agro-600 focus:ring-2 focus:ring-agro-100 outline-none text-sm font-bold text-stone-900 tabular-nums" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 items-end">
+              <div>
+                <label for="pur-proc" class="block text-xs font-semibold text-stone-700 mb-1">Processing (₹/kg)</label>
+                <input type="number" id="pur-proc" required min="0" step="0.25" value="3" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 focus:border-agro-600 focus:ring-2 focus:ring-agro-100 outline-none text-sm font-bold text-stone-900 tabular-nums" />
+              </div>
+              <div>
+                <label for="pur-kapchi-pct" class="block text-xs font-semibold text-stone-700 mb-1">Kapchi Fada (%)</label>
+                <input type="number" id="pur-kapchi-pct" required min="0" max="50" step="0.5" value="10" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 focus:border-agro-600 focus:ring-2 focus:ring-agro-100 outline-none text-sm font-bold text-stone-900 tabular-nums" />
+              </div>
+              <div class="lg:col-span-2 p-3 rounded-xl bg-stone-50 border border-stone-200 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+                <div><span class="text-stone-500">Raw:</span> <strong class="text-stone-900 tabular-nums" id="pur-prev-amt">₹71,000</strong></div>
+                <div><span class="text-stone-500">Pure:</span> <strong class="text-agro-700 tabular-nums" id="pur-prev-pure">607.50 kg</strong></div>
+                <div><span class="text-stone-500">Kapchi:</span> <strong class="text-amber-700 tabular-nums" id="pur-prev-kapchi">67.50 kg</strong></div>
+                <div><span class="text-stone-500">Padtar:</span> <strong class="text-agro-900 tabular-nums" id="pur-prev-padtar">₹112.02/kg</strong></div>
+              </div>
+              <div class="lg:col-span-2">
+                <button type="submit" id="pur-submit-btn" class="w-full py-2.5 px-5 rounded-xl bg-agro-800 hover:bg-agro-900 text-white text-sm font-bold shadow-sm transition-colors flex items-center justify-center gap-2">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  Save Purchase Lot
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- View Mode Toggle & Filter -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="inline-flex p-1 rounded-xl bg-stone-200/70 self-start">
+            <button type="button" id="pur-mode-date" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-900 shadow-sm transition-all">Date-Wise Lots</button>
+            <button type="button" id="pur-mode-all" class="px-4 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 transition-all">All Individual Lots</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1 sm:w-60">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="pur-search" placeholder="Search party or date..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-stone-300 bg-white text-xs outline-none focus:border-agro-600" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Date-Wise Grouped Container -->
+        <div id="purchases-date-view" class="space-y-4"></div>
+
+        <!-- All Individual Lots Table Container -->
+        <div id="purchases-all-view" class="hidden glass-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-stone-50 border-b border-stone-200 text-stone-500 uppercase text-[10px]">
+                <tr>
+                  <th class="py-3 px-4">Date</th>
+                  <th class="py-3 px-3">Party / Location</th>
+                  <th class="py-3 px-3 text-right">Man</th>
+                  <th class="py-3 px-3 text-right">Rate/20kg</th>
+                  <th class="py-3 px-3 text-right">Utaro</th>
+                  <th class="py-3 px-3 text-right">Kapchi (kg)</th>
+                  <th class="py-3 px-3 text-right">Pure Grade (kg)</th>
+                  <th class="py-3 px-3 text-right">Final Padtar</th>
+                  <th class="py-3 px-3 text-right">Raw Rakam</th>
+                  <th class="py-3 px-4 text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="purchases-all-tbody" class="divide-y divide-stone-100 tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: SALES & DISPATCH ==================== -->
+      <section id="view-sales" class="tab-view hidden fade-in space-y-6">
+        <!-- Sales Summary Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="glass-card rounded-xl p-4">
+            <div class="text-[11px] font-semibold uppercase text-stone-500">Available Pure Grade</div>
+            <div class="text-lg font-extrabold text-agro-700 mt-1 tabular-nums" id="sale-kpi-avail-pure">0.00 kg</div>
+            <div class="text-[11px] text-amber-700 font-semibold tabular-nums" id="sale-kpi-avail-kapchi">Kapchi: 0.00 kg</div>
+          </div>
+          <div class="glass-card rounded-xl p-4">
+            <div class="text-[11px] font-semibold uppercase text-stone-500">Total Sold Qty</div>
+            <div class="text-lg font-extrabold text-stone-900 mt-1 tabular-nums" id="sale-kpi-sold-qty">0.00 kg</div>
+            <div class="text-[11px] text-stone-500" id="sale-kpi-count">0 sales recorded</div>
+          </div>
+          <div class="glass-card rounded-xl p-4">
+            <div class="text-[11px] font-semibold uppercase text-stone-500">Total Sales Revenue</div>
+            <div class="text-lg font-extrabold text-blue-700 mt-1 tabular-nums" id="sale-kpi-rev">₹0</div>
+            <div class="text-[11px] text-stone-500 tabular-nums" id="sale-kpi-cogs">Padtar Cost: ₹0</div>
+          </div>
+          <div class="glass-card rounded-xl p-4">
+            <div class="text-[11px] font-semibold uppercase text-stone-500">Net Profit / Loss</div>
+            <div class="text-lg font-extrabold mt-1 tabular-nums" id="sale-kpi-profit">₹0</div>
+            <div class="text-[11px] text-stone-500 tabular-nums" id="sale-kpi-margin">Margin: 0%</div>
+          </div>
+        </div>
+
+        <!-- Record / Edit Sale Form -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2.5 mb-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-stone-900" id="sale-form-heading">Record New Sale & Auto-Reduce Stock</h3>
+                <p class="text-xs text-stone-500">Sale Value − Padtar Cost = Net Profit • Automatically reduces selected date & total stock</p>
+              </div>
+            </div>
+            <button type="button" id="sale-cancel-edit-btn" class="hidden px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold">Cancel Edit</button>
+          </div>
+
+          <form id="sale-form" class="space-y-4">
+            <input type="hidden" id="sale-edit-id" value="" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5">
+              <div>
+                <label for="sale-date" class="block text-xs font-semibold text-stone-700 mb-1">Sale Date</label>
+                <input type="date" id="sale-date" required class="w-full px-3 py-2.5 rounded-xl border border-stone-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-100 outline-none text-xs font-semibold text-stone-900" />
+              </div>
+              <div class="lg:col-span-2">
+                <label for="sale-buyer" class="block text-xs font-semibold text-stone-700 mb-1">Buyer / Customer Name</label>
+                <input type="text" id="sale-buyer" required placeholder="e.g. Surat Oil Mill / Export Buyer" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-100 outline-none text-xs font-medium text-stone-900" />
+              </div>
+              <div>
+                <label for="sale-product" class="block text-xs font-semibold text-stone-700 mb-1">Product Type</label>
+                <select id="sale-product" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-white focus:border-amber-600 outline-none text-xs font-bold text-stone-900">
+                  <option value="pure">Pure Grade Seeds</option>
+                  <option value="kapchi">Kapchi Fada</option>
+                </select>
+              </div>
+              <div class="lg:col-span-2">
+                <label for="sale-source" class="block text-xs font-semibold text-stone-700 mb-1">Deduct Stock From</label>
+                <select id="sale-source" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-white focus:border-amber-600 outline-none text-xs font-semibold text-stone-900"></select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 items-end">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="sale-qty" class="text-xs font-semibold text-stone-700">Sell Qty (kg)</label>
+                  <button type="button" id="sale-max-btn" class="text-[10px] font-bold text-agro-700 hover:underline">Max</button>
+                </div>
+                <input type="number" id="sale-qty" required min="0.5" step="0.5" value="250" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-100 outline-none text-sm font-bold text-stone-900 tabular-nums" />
+              </div>
+              <div>
+                <label for="sale-rate" class="block text-xs font-semibold text-stone-700 mb-1">Selling Rate (₹/kg)</label>
+                <input type="number" id="sale-rate" required min="1" step="0.25" value="124" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-100 outline-none text-sm font-bold text-stone-900 tabular-nums" />
+              </div>
+              <div class="lg:col-span-2 p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 grid grid-cols-3 gap-2 text-xs">
+                <div>
+                  <div class="text-[10px] text-stone-500">Sale Value</div>
+                  <strong class="text-stone-900 tabular-nums" id="sale-prev-rev">₹31,000</strong>
+                </div>
+                <div>
+                  <div class="text-[10px] text-stone-500">Padtar Cost</div>
+                  <strong class="text-stone-700 tabular-nums" id="sale-prev-cost">₹0</strong>
+                </div>
+                <div>
+                  <div class="text-[10px] text-stone-500">Net Profit</div>
+                  <strong class="text-emerald-700 tabular-nums" id="sale-prev-profit">+₹0</strong>
+                </div>
+              </div>
+              <div class="lg:col-span-2">
+                <button type="submit" id="sale-submit-btn" class="w-full py-2.5 px-5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-sm transition-colors flex items-center justify-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                  Record Sale & Reduce Stock
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Sales History Ledger -->
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <div class="px-5 py-4 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-stone-900">Sales & Dispatch Ledger</h3>
+              <p class="text-[11px] text-stone-500">Padtar Cost = your purchase + processing cost • Profit = Revenue − Padtar Cost</p>
+            </div>
+            <div class="inline-flex p-1 rounded-xl bg-stone-100 self-start sm:self-auto" id="sales-product-filter">
+              <button type="button" data-sf="all" class="sales-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold pill-active">All</button>
+              <button type="button" data-sf="pure" class="sales-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold pill-inactive">Pure Grade</button>
+              <button type="button" data-sf="kapchi" class="sales-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold pill-inactive">Kapchi Fada</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-stone-50 border-b border-stone-200 text-stone-500 uppercase text-[10px]">
+                <tr>
+                  <th class="py-3 px-4">Sale Date</th>
+                  <th class="py-3 px-3">Buyer</th>
+                  <th class="py-3 px-3">Product</th>
+                  <th class="py-3 px-3">Deducted From</th>
+                  <th class="py-3 px-3 text-right">Qty (kg)</th>
+                  <th class="py-3 px-3 text-right">Sell Rate</th>
+                  <th class="py-3 px-3 text-right">Revenue</th>
+                  <th class="py-3 px-3 text-right">Padtar Cost</th>
+                  <th class="py-3 px-3 text-right">Profit / Loss</th>
+                  <th class="py-3 px-4 text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="sales-tbody" class="divide-y divide-stone-100 tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: REPORTS & BACKUP ==================== -->
+      <section id="view-reports" class="tab-view hidden fade-in space-y-6">
+        <!-- Balance Sheet Summary -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="text-base font-bold text-stone-900">Stock Balance Sheet (Pure Grade & Kapchi Fada)</h3>
+              <p class="text-xs text-stone-500">Purchased vs Sold vs Remaining stock grouped by Day, Week, Month, or Year</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex p-1 rounded-xl bg-stone-100" id="report-period-filter">
+                <button type="button" data-rperiod="day" class="report-period-btn px-2.5 py-1 rounded-lg text-xs font-bold pill-active">Day</button>
+                <button type="button" data-rperiod="week" class="report-period-btn px-2.5 py-1 rounded-lg text-xs font-bold pill-inactive">Week</button>
+                <button type="button" data-rperiod="month" class="report-period-btn px-2.5 py-1 rounded-lg text-xs font-bold pill-inactive">Month</button>
+                <button type="button" data-rperiod="year" class="report-period-btn px-2.5 py-1 rounded-lg text-xs font-bold pill-inactive">Year</button>
+              </div>
+              <button type="button" id="btn-export-pur-csv" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition-colors">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                Purchases CSV
+              </button>
+              <button type="button" id="btn-export-sale-csv" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition-colors">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                Sales CSV
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-stone-50 border-b border-stone-200 text-stone-500 uppercase text-[10px]">
+                <tr>
+                  <th class="py-3 px-4" id="report-col-period">Date</th>
+                  <th class="py-3 px-2 text-right">Lots</th>
+                  <th class="py-3 px-2 text-right">Raw Man</th>
+                  <th class="py-3 px-2 text-right">Avg Padtar</th>
+                  <th class="py-3 px-2 text-right">Pure Bought</th>
+                  <th class="py-3 px-2 text-right">Pure Sold</th>
+                  <th class="py-3 px-2 text-right">Pure Rem.</th>
+                  <th class="py-3 px-2 text-right">Kapchi Bought</th>
+                  <th class="py-3 px-2 text-right">Kapchi Sold</th>
+                  <th class="py-3 px-2 text-right">Kapchi Rem.</th>
+                  <th class="py-3 px-4 text-right">Rem. Stock Val</th>
+                </tr>
+              </thead>
+              <tbody id="reports-balance-tbody" class="divide-y divide-stone-100 tabular-nums"></tbody>
+              <tfoot id="reports-balance-tfoot" class="bg-agro-50/70 font-bold text-stone-900 border-t-2 border-agro-200 tabular-nums"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Data Sync / Backup / Reset -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="glass-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-center gap-2 text-sm font-bold text-stone-900">
+              <i data-lucide="hard-drive-download" class="w-4 h-4 text-agro-700"></i>
+              <span>Backup & Transfer (Mobile ↔ PC)</span>
+            </div>
+            <p class="text-xs text-stone-500">Download a complete JSON backup of all your Uma Agro purchase lots and sales, or restore a backup file on another device.</p>
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button type="button" id="btn-export-json" class="px-4 py-2.5 rounded-xl bg-agro-800 hover:bg-agro-900 text-white text-xs font-bold transition-colors">Export JSON Backup</button>
+              <label class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold cursor-pointer transition-colors">
+                Import JSON Backup
+                <input type="file" id="input-import-json" accept=".json" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-center gap-2 text-sm font-bold text-stone-900">
+              <i data-lucide="database" class="w-4 h-4 text-amber-700"></i>
+              <span>Sample Data & Fresh Start</span>
+            </div>
+            <p class="text-xs text-stone-500">Pre-loaded with Uma Agro Excel sample rates across multiple weeks & months so you can test Day / Week / Month / Year views immediately.</p>
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button type="button" id="btn-load-demo" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition-colors">Reload Sample Data</button>
+              <button type="button" id="btn-clear-all" class="px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition-colors">Clear All Entries</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-stone-200 px-2 py-1.5 z-30 flex items-center justify-around shadow-[0_-4px_16px_rgba(0,0,0,0.06)]" id="mobile-nav">
+    <button type="button" data-tab="dashboard" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 px-2 text-stone-400">
+      <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Home</span>
+    </button>
+    <button type="button" data-tab="calculator" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 px-2 text-stone-400">
+      <i data-lucide="calculator" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Calc</span>
+    </button>
+    <button type="button" data-tab="purchases" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 px-2 text-stone-400">
+      <i data-lucide="package-plus" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Purchase</span>
+    </button>
+    <button type="button" data-tab="sales" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 px-2 text-stone-400">
+      <i data-lucide="trending-up" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Sales</span>
+    </button>
+    <button type="button" data-tab="reports" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 px-2 text-stone-400">
+      <i data-lucide="file-bar-chart-2" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Reports</span>
+    </button>
+  </nav>
+
+  <!-- In-Page Confirmation Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 fade-in">
+      <h4 class="text-base font-bold text-stone-900" id="modal-title">Confirm Action</h4>
+      <p class="text-xs text-stone-600 mt-2 leading-relaxed" id="modal-message">Are you sure?</p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" id="modal-cancel-btn" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold">Cancel</button>
+        <button type="button" id="modal-confirm-btn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <script>
+    // ==================== STATE & STORAGE ====================
+    const STORAGE_KEY = 'uma_agro_industries_erp_v2';
+    const LEGACY_KEY = 'uma_agro_industries_erp_v1';
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getOffsetDateISO(daysOffset) {
+      const dt = new Date();
+      dt.setDate(dt.getDate() + daysOffset);
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function createDemoState() {
+      const d45 = getOffsetDateISO(-45);
+      const d16 = getOffsetDateISO(-16);
+      const d8 = getOffsetDateISO(-8);
+      const d2 = getOffsetDateISO(-2);
+      const d1 = getOffsetDateISO(-1);
+      const d0 = getTodayISO();
+      return {
+        purchases: [
+          { id: 'p0a', date: d45, party: 'Gondal Yard — Saurashtra Agro', qtyMan: 70, rate20kg: 1400, utaro: 135, procCost: 3, kapchiPct: 10 },
+          { id: 'p0b', date: d16, party: 'Rajkot APMC — Navrang Seeds', qtyMan: 55, rate20kg: 1360, utaro: 140, procCost: 3, kapchiPct: 10 },
+          { id: 'p0c', date: d8, party: 'Junagadh Mandi — Girnar Traders', qtyMan: 65, rate20kg: 1380, utaro: 138, procCost: 3, kapchiPct: 10 },
+          { id: 'p1', date: d2, party: 'Gondal Yard — Patel Agro', qtyMan: 60, rate20kg: 1450, utaro: 130, procCost: 3, kapchiPct: 10 },
+          { id: 'p2', date: d2, party: 'Rajkot APMC — Shreeji Traders', qtyMan: 45, rate20kg: 1450, utaro: 135, procCost: 3, kapchiPct: 10 },
+          { id: 'p3', date: d1, party: 'Junagadh Mandi — Kisan Corp', qtyMan: 80, rate20kg: 1308, utaro: 140, procCost: 3, kapchiPct: 10 },
+          { id: 'p4', date: d1, party: 'Amreli Yard — Bhavani Seeds', qtyMan: 50, rate20kg: 1340, utaro: 142, procCost: 3, kapchiPct: 10 },
+          { id: 'p5', date: d0, party: 'Jamnagar — Ambica Farmers', qtyMan: 40, rate20kg: 1450, utaro: 145, procCost: 3, kapchiPct: 10 }
+        ],
+        sales: [
+          { id: 's0a', date: d45, buyer: 'Vadodara Peanut Mills', productType: 'pure', sourceMode: d45, qtyKg: 700, sellRate: 118.00 },
+          { id: 's0b', date: d16, buyer: 'Local Fada Mill', productType: 'kapchi', sourceMode: d45, qtyKg: 80, sellRate: 76.00 },
+          { id: 's0c', date: d8, buyer: 'Mumbai Dryfruit Co.', productType: 'pure', sourceMode: d16, qtyKg: 600, sellRate: 116.00 },
+          { id: 's1', date: d1, buyer: 'Surat Oil Mill Pvt Ltd', productType: 'pure', sourceMode: d2, qtyKg: 500, sellRate: 122.00 },
+          { id: 's2', date: d0, buyer: 'Ahmedabad Agro Exports', productType: 'pure', sourceMode: 'fifo', qtyKg: 650, sellRate: 118.50 },
+          { id: 's3', date: d0, buyer: 'Local Fada Mill', productType: 'kapchi', sourceMode: 'fifo', qtyKg: 140, sellRate: 78.00 }
+        ]
+      };
+    }
+
+    let appState = { purchases: [], sales: [] };
+    let activeTab = 'dashboard';
+    let purchaseViewMode = 'date'; // 'date' | 'all'
+    let dashProductFilter = 'pure'; // 'pure' | 'kapchi' | 'both'
+    let dashPeriodFilter = 'day'; // 'day' | 'week' | 'month' | 'year'
+    let reportPeriodFilter = 'day'; // 'day' | 'week' | 'month' | 'year'
+    let salesProductFilter = 'all'; // 'all' | 'pure' | 'kapchi'
+    let expandedDates = new Set();
+    let stockFlowChart = null;
+    let padtarTrendChart = null;
+    let pendingModalAction = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.purchases) && Array.isArray(parsed.sales)) {
+            appState = parsed;
+            return;
+          }
+        }
+        // Check legacy v1 only if user modified it (more than 5 purchases or custom IDs)
+        const legacyRaw = localStorage.getItem(LEGACY_KEY);
+        if (legacyRaw) {
+          const legacy = JSON.parse(legacyRaw);
+          if (legacy && Array.isArray(legacy.purchases) && legacy.purchases.some((p) => String(p.id).startsWith('p_'))) {
+            appState = legacy;
+            saveState();
+            return;
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+      appState = createDemoState();
+      saveState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    // ==================== CORE UMA AGRO FORMULA ENGINE ====================
+    function calculatePeanutMetrics(rate20kg, utaro, procCost = 3, kapchiPct = 10) {
+      const safeRate = Math.max(0, Number(rate20kg) || 0);
+      const safeUtaro = Math.min(199.9, Math.max(1, Number(utaro) || 130));
+      const safeProc = Math.max(0, Number(procCost) || 0);
+      const safeKapchiPct = Math.min(80, Math.max(0, Number(kapchiPct) || 0));
+      const pureGradePct = 100 - safeKapchiPct;
+
+      const sampleGrams = 200;
+      const perKgRawRate = safeRate / 20;
+      const fotraGrams = sampleGrams - safeUtaro;
+      const seedPct = (safeUtaro * 100) / sampleGrams;
+      const fotraPct = 100 - seedPct;
+
+      const seedsKgPerMan = (20 * seedPct) / 100;
+      const fotraKgPerMan = 20 - seedsKgPerMan;
+
+      const kapchiKgPerMan = (seedsKgPerMan * safeKapchiPct) / 100;
+      const pureGradeKgPerMan = (seedsKgPerMan * pureGradePct) / 100;
+
+      const kapchiValuePerMan = perKgRawRate * kapchiKgPerMan;
+      const netPureCostPerMan = safeRate - kapchiValuePerMan;
+      const pureGradeRatePerKg = pureGradeKgPerMan > 0 ? netPureCostPerMan / pureGradeKgPerMan : 0;
+      const finalPadtarPerKg = pureGradeRatePerKg + safeProc;
+
+      return {
+        rate20kg: safeRate,
+        perKgRawRate,
+        utaro: safeUtaro,
+        fotraGrams,
+        seedPct,
+        fotraPct,
+        seedsKgPerMan,
+        fotraKgPerMan,
+        kapchiPct: safeKapchiPct,
+        pureGradePct,
+        kapchiKgPerMan,
+        pureGradeKgPerMan,
+        kapchiValuePerMan,
+        netPureCostPerMan,
+        pureGradeRatePerKg,
+        procCost: safeProc,
+        finalPadtarPerKg
+      };
+    }
+
+    // ==================== PERIOD GROUPING HELPERS ====================
+    function getPeriodKeyAndLabel(isoDate, period) {
+      if (!isoDate) return { key: 'unknown', label: 'Unknown' };
+      const parts = isoDate.split('-');
+      const y = Number(parts[0]);
+      const m = Number(parts[1]) - 1;
+      const d = Number(parts[2]);
+      const dt = new Date(y, m, d);
+
+      if (period === 'day') {
+        return { key: isoDate, label: fmtDateDisplay(isoDate) };
+      }
+      if (period === 'week') {
+        // Week starting Monday
+        const dayOfWeek = dt.getDay(); // 0=Sun..6=Sat
+        const diffToMon = (dayOfWeek === 0 ? -6 : 1 - dayOfWeek);
+        const mon = new Date(y, m, d + diffToMon);
+        const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+        const key = `${mon.getFullYear()}-${String(mon.getMonth() + 1).padStart(2, '0')}-${String(mon.getDate()).padStart(2, '0')}`;
+        const label = `${mon.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })} – ${sun.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}`;
+        return { key, label };
+      }
+      if (period === 'month') {
+        const key = `${y}-${String(m + 1).padStart(2, '0')}`;
+        const label = dt.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+        return { key, label };
+      }
+      // year
+      return { key: String(y), label: String(y) };
+    }
+
+    function aggregateBucketsByPeriod(dateBucketsAsc, period) {
+      const map = new Map();
+      dateBucketsAsc.forEach((b) => {
+        const { key, label } = getPeriodKeyAndLabel(b.date, period);
+        if (!map.has(key)) {
+          map.set(key, {
+            key,
+            label,
+            lotsCount: 0,
+            totalMan: 0,
+            totalRawAmt: 0,
+            totalPureKg: 0,
+            soldPureKg: 0,
+            remPureKg: 0,
+            totalPureCost: 0,
+            totalKapchiKg: 0,
+            soldKapchiKg: 0,
+            remKapchiKg: 0,
+            totalKapchiVal: 0,
+            remTotalVal: 0
+          });
+        }
+        const agg = map.get(key);
+        agg.lotsCount += b.lots.length;
+        agg.totalMan += b.totalMan;
+        agg.totalRawAmt += b.totalRawAmt;
+        agg.totalPureKg += b.totalPureKg;
+        agg.soldPureKg += b.soldPureKg;
+        agg.remPureKg += b.remPureKg;
+        agg.totalPureCost += b.totalPureCost;
+        agg.totalKapchiKg += b.totalKapchiKg;
+        agg.soldKapchiKg += b.soldKapchiKg;
+        agg.remKapchiKg += b.remKapchiKg;
+        agg.totalKapchiVal += b.totalKapchiVal;
+        agg.remTotalVal += b.remTotalVal;
+      });
+
+      const list = Array.from(map.values()).sort((a, b) => a.key.localeCompare(b.key));
+      list.forEach((agg) => {
+        agg.avgPadtar = agg.totalPureKg > 0 ? agg.totalPureCost / agg.totalPureKg : 0;
+        agg.avgKapchiRate = agg.totalKapchiKg > 0 ? agg.totalKapchiVal / agg.totalKapchiKg : 0;
+        const totalSeeds = agg.totalPureKg + agg.totalKapchiKg;
+        agg.avgCombinedRate = totalSeeds > 0 ? (agg.totalPureCost + agg.totalKapchiVal) / totalSeeds : 0;
+      });
+      return list;
+    }
+
+    // ==================== INVENTORY & FIFO LEDGER ENGINE ====================
+    function computeLedger(excludeSaleId = null) {
+      // 1. Compute each purchase lot
+      const lots = appState.purchases.map((p) => {
+        const m = calculatePeanutMetrics(p.rate20kg, p.utaro, p.procCost, p.kapchiPct ?? 10);
+        const qtyMan = Math.max(0, Number(p.qtyMan) || 0);
+        const rawWeightKg = qtyMan * 20;
+        const rawAmount = qtyMan * m.rate20kg;
+        const totalSeedsKg = qtyMan * m.seedsKgPerMan;
+        const totalFotraKg = qtyMan * m.fotraKgPerMan;
+        const totalKapchiKg = qtyMan * m.kapchiKgPerMan;
+        const totalKapchiVal = qtyMan * m.kapchiValuePerMan;
+        const totalPureKg = qtyMan * m.pureGradeKgPerMan;
+        const totalProcAmt = totalPureKg * m.procCost;
+        const totalPureCost = totalPureKg * m.finalPadtarPerKg;
+
+        return {
+          ...p,
+          qtyMan,
+          kapchiPct: p.kapchiPct ?? 10,
+          metrics: m,
+          rawWeightKg,
+          rawAmount,
+          totalSeedsKg,
+          totalFotraKg,
+          totalKapchiKg,
+          totalKapchiVal,
+          totalPureKg,
+          totalProcAmt,
+          totalPureCost
+        };
+      });
+
+      // 2. Group by Date (chronological ascending for FIFO)
+      const dateMap = new Map();
+      lots.forEach((lot) => {
+        if (!dateMap.has(lot.date)) {
+          dateMap.set(lot.date, {
+            date: lot.date,
+            lots: [],
+            totalMan: 0,
+            totalRawKg: 0,
+            totalRawAmt: 0,
+            totalSeedsKg: 0,
+            totalFotraKg: 0,
+            totalKapchiKg: 0,
+            totalKapchiVal: 0,
+            totalPureKg: 0,
+            totalPureCost: 0,
+            soldPureKg: 0,
+            soldKapchiKg: 0,
+            remPureKg: 0,
+            remKapchiKg: 0,
+            avgPadtar: 0,
+            avgKapchiRate: 0
+          });
+        }
+        const bucket = dateMap.get(lot.date);
+        bucket.lots.push(lot);
+        bucket.totalMan += lot.qtyMan;
+        bucket.totalRawKg += lot.rawWeightKg;
+        bucket.totalRawAmt += lot.rawAmount;
+        bucket.totalSeedsKg += lot.totalSeedsKg;
+        bucket.totalFotraKg += lot.totalFotraKg;
+        bucket.totalKapchiKg += lot.totalKapchiKg;
+        bucket.totalKapchiVal += lot.totalKapchiVal;
+        bucket.totalPureKg += lot.totalPureKg;
+        bucket.totalPureCost += lot.totalPureCost;
+      });
+
+      const dateBucketsAsc = Array.from(dateMap.values()).sort((a, b) => a.date.localeCompare(b.date));
+      dateBucketsAsc.forEach((b) => {
+        b.avgPadtar = b.totalPureKg > 0 ? b.totalPureCost / b.totalPureKg : 0;
+        b.avgKapchiRate = b.totalKapchiKg > 0 ? b.totalKapchiVal / b.totalKapchiKg : 0;
+        b.remPureKg = b.totalPureKg;
+        b.remKapchiKg = b.totalKapchiKg;
+      });
+
+      // 3. Process sales chronologically & deduct from specific date or FIFO
+      const activeSales = excludeSaleId
+        ? appState.sales.filter((s) => s.id !== excludeSaleId)
+        : appState.sales;
+      const sortedSales = [...activeSales].sort((a, b) => a.date.localeCompare(b.date));
+
+      const computedSales = sortedSales.map((s) => {
+        const qtyToDeduct = Math.max(0, Number(s.qtyKg) || 0);
+        const sellRate = Math.max(0, Number(s.sellRate) || 0);
+        const isPure = s.productType === 'pure';
+        let left = qtyToDeduct;
+        const allocations = [];
+
+        const takeFromBucket = (bucket) => {
+          if (left <= 0.0001) return;
+          const avail = isPure ? bucket.remPureKg : bucket.remKapchiKg;
+          if (avail <= 0.0001) return;
+          const take = Math.min(avail, left);
+          const unitCost = isPure ? bucket.avgPadtar : bucket.avgKapchiRate;
+          if (isPure) {
+            bucket.remPureKg -= take;
+            bucket.soldPureKg += take;
+          } else {
+            bucket.remKapchiKg -= take;
+            bucket.soldKapchiKg += take;
+          }
+          allocations.push({
+            date: bucket.date,
+            qtyKg: take,
+            unitCost,
+            costAmt: take * unitCost
+          });
+          left -= take;
+        };
+
+        if (s.sourceMode && s.sourceMode !== 'fifo') {
+          const targetBucket = dateMap.get(s.sourceMode);
+          if (targetBucket) takeFromBucket(targetBucket);
+        }
+        if (left > 0.0001) {
+          for (const bucket of dateBucketsAsc) {
+            takeFromBucket(bucket);
+            if (left <= 0.0001) break;
+          }
+        }
+
+        const revenue = qtyToDeduct * sellRate;
+        const cogs = allocations.reduce((acc, a) => acc + a.costAmt, 0);
+        const profit = revenue - cogs;
+        const marginPct = revenue > 0 ? (profit / revenue) * 100 : 0;
+
+        return {
+          ...s,
+          qtyKg: qtyToDeduct,
+          sellRate,
+          allocations,
+          revenue,
+          cogs,
+          profit,
+          marginPct
+        };
+      });
+
+      // 4. Grand Totals across all dates
+      const totals = {
+        totalLots: lots.length,
+        totalMan: 0,
+        totalRawKg: 0,
+        totalRawAmt: 0,
+        totalPureBoughtKg: 0,
+        totalPureBoughtCost: 0,
+        totalKapchiBoughtKg: 0,
+        totalKapchiBoughtVal: 0,
+        remPureKg: 0,
+        remPureVal: 0,
+        remKapchiKg: 0,
+        remKapchiVal: 0,
+        soldPureKg: 0,
+        soldKapchiKg: 0,
+        totalRevenue: 0,
+        totalCOGS: 0,
+        totalProfit: 0,
+        weightedAvgPadtar: 0,
+        weightedAvgKapchiRate: 0,
+        overallMarginPct: 0
+      };
+
+      dateBucketsAsc.forEach((b) => {
+        b.remPureVal = b.remPureKg * b.avgPadtar;
+        b.remKapchiVal = b.remKapchiKg * b.avgKapchiRate;
+        b.remTotalVal = b.remPureVal + b.remKapchiVal;
+
+        totals.totalMan += b.totalMan;
+        totals.totalRawKg += b.totalRawKg;
+        totals.totalRawAmt += b.totalRawAmt;
+        totals.totalPureBoughtKg += b.totalPureKg;
+        totals.totalPureBoughtCost += b.totalPureCost;
+        totals.totalKapchiBoughtKg += b.totalKapchiKg;
+        totals.totalKapchiBoughtVal += b.totalKapchiVal;
+        totals.remPureKg += b.remPureKg;
+        totals.remPureVal += b.remPureVal;
+        totals.remKapchiKg += b.remKapchiKg;
+        totals.remKapchiVal += b.remKapchiVal;
+        totals.soldPureKg += b.soldPureKg;
+        totals.soldKapchiKg += b.soldKapchiKg;
+      });
+
+      computedSales.forEach((s) => {
+        totals.totalRevenue += s.revenue;
+        totals.totalCOGS += s.cogs;
+        totals.totalProfit += s.profit;
+      });
+
+      totals.weightedAvgPadtar = totals.totalPureBoughtKg > 0 ? totals.totalPureBoughtCost / totals.totalPureBoughtKg : 0;
+      totals.weightedAvgKapchiRate = totals.totalKapchiBoughtKg > 0 ? totals.totalKapchiBoughtVal / totals.totalKapchiBoughtKg : 0;
+      totals.overallMarginPct = totals.totalRevenue > 0 ? (totals.totalProfit / totals.totalRevenue) * 100 : 0;
+
+      return {
+        lots: lots.sort((a, b) => b.date.localeCompare(a.date)),
+        dateBucketsAsc,
+        dateBucketsDesc: [...dateBucketsAsc].reverse(),
+        salesDesc: [...computedSales].reverse(),
+        totals
+      };
+    }
+
+    // Exact simulation for Sale Form preview (matches recorded ledger to the rupee!)
+    function simulateSaleAllocation(ledger, productType, sourceMode, qtyKg) {
+      const isPure = productType === 'pure';
+      let left = Math.max(0, Number(qtyKg) || 0);
+      let totalCost = 0;
+
+      const availMap = new Map();
+      ledger.dateBucketsAsc.forEach((b) => {
+        availMap.set(b.date, {
+          avail: isPure ? b.remPureKg : b.remKapchiKg,
+          unitCost: isPure ? b.avgPadtar : b.avgKapchiRate
+        });
+      });
+
+      const take = (dateKey) => {
+        if (left <= 0.0001) return;
+        const item = availMap.get(dateKey);
+        if (!item || item.avail <= 0.0001) return;
+        const used = Math.min(item.avail, left);
+        item.avail -= used;
+        totalCost += used * item.unitCost;
+        left -= used;
+      };
+
+      if (sourceMode && sourceMode !== 'fifo') {
+        take(sourceMode);
+      }
+      if (left > 0.0001) {
+        for (const b of ledger.dateBucketsAsc) {
+          take(b.date);
+          if (left <= 0.0001) break;
+        }
+      }
+
+      return { totalCost, unfulfilled: left };
+    }
+
+    // ==================== FORMATTERS ====================
+    function fmtINR(val, decimals = 0) {
+      const n = Number(val) || 0;
+      return '₹' + n.toLocaleString('en-IN', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function fmtNum(val, decimals = 2) {
+      const n = Number(val) || 0;
+      return n.toLocaleString('en-IN', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function fmtDateDisplay(iso) {
+      if (!iso) return '—';
+      const parts = iso.split('-');
+      if (parts.length !== 3) return iso;
+      const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      return dt.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==================== TOAST & MODAL ====================
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-red-600 text-white'
+        : type === 'info'
+          ? 'bg-stone-900 text-white'
+          : 'bg-agro-800 text-white';
+      el.className = `${colors} px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 pointer-events-auto fade-in`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 250);
+      }, 2800);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      pendingModalAction = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      pendingModalAction = null;
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    // ==================== TAB NAVIGATION ====================
+    const TAB_META = {
+      dashboard: { title: 'Dashboard Overview', subtitle: 'Real-time peanut processing padtar, lot inventory & sales profit' },
+      calculator: { title: 'Seed Rate & Padtar Calculator', subtitle: 'Unlimited Utaro calculator with exact 20kg Man breakdown' },
+      purchases: { title: 'Purchase Inventory & Daily Lots', subtitle: 'Track multi-source lots by date with individual & combined padtar' },
+      sales: { title: 'Sales & Stock Dispatch', subtitle: 'Sell Pure Grade or Kapchi Fada with automatic date & pool stock reduction' },
+      reports: { title: 'Reports, Balance Sheet & Backup', subtitle: 'Day / Week / Month / Year stock valuation, CSV exports & device sync' }
+    };
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-view').forEach((sec) => sec.classList.add('hidden'));
+      const activeSec = document.getElementById(`view-${tab}`);
+      if (activeSec) activeSec.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        if (btn.dataset.tab === tab) {
+          btn.classList.add('nav-active-desktop');
+          btn.classList.remove('text-emerald-100/80');
+        } else {
+          btn.classList.remove('nav-active-desktop');
+          btn.classList.add('text-emerald-100/80');
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach((btn) => {
+        if (btn.dataset.tab === tab) {
+          btn.classList.add('nav-active-mobile');
+          btn.classList.remove('text-stone-400');
+        } else {
+          btn.classList.remove('nav-active-mobile');
+          btn.classList.add('text-stone-400');
+        }
+      });
+
+      const meta = TAB_META[tab] || TAB_META.dashboard;
+      document.getElementById('page-title').textContent = meta.title;
+      document.getElementById('page-subtitle').textContent = meta.subtitle;
+
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== CALCULATOR RENDERER ====================
+    function renderCalculator() {
+      const rate20 = parseFloat(document.getElementById('calc-rate20').value) || 0;
+      const utaro = parseFloat(document.getElementById('calc-utaro').value) || 130;
+      const procCost = parseFloat(document.getElementById('calc-proc').value) || 0;
+      const kapchiPct = parseFloat(document.getElementById('calc-kapchi-pct').value);
+      const validKapchiPct = isNaN(kapchiPct) ? 10 : kapchiPct;
+
+      const m = calculatePeanutMetrics(rate20, utaro, procCost, validKapchiPct);
+
+      document.getElementById('calc-raw-per-kg').textContent = `${fmtINR(m.perKgRawRate, 2)} / kg`;
+      document.getElementById('calc-utaro-badge').textContent = `${fmtNum(m.utaro, 1)}g (${fmtNum(m.seedPct, 1)}%)`;
+
+      document.querySelectorAll('.preset-utaro-btn').forEach((btn) => {
+        if (Math.abs(parseFloat(btn.dataset.utaro) - m.utaro) < 0.01) {
+          btn.classList.add('bg-agro-800', 'text-white');
+          btn.classList.remove('bg-stone-100', 'text-stone-700');
+        } else {
+          btn.classList.remove('bg-agro-800', 'text-white');
+          btn.classList.add('bg-stone-100', 'text-stone-700');
+        }
+      });
+
+      document.getElementById('res-final-padtar').innerHTML = `${fmtINR(m.finalPadtarPerKg, 2)}<span class="text-lg font-medium text-emerald-200">/kg</span>`;
+      document.getElementById('res-pure-rate').textContent = `${fmtINR(m.pureGradeRatePerKg, 2)}/kg`;
+      document.getElementById('res-proc-add').textContent = `${fmtINR(m.procCost, 2)}/kg`;
+      document.getElementById('res-pure-kg-hero').textContent = `${fmtNum(m.pureGradeKgPerMan, 2)} kg`;
+      document.getElementById('res-kapchi-hero').textContent = `${fmtNum(m.kapchiKgPerMan, 2)} kg (${fmtINR(m.kapchiValuePerMan, 2)})`;
+
+      const pureShareOf20 = (m.pureGradeKgPerMan / 20) * 100;
+      const kapchiShareOf20 = (m.kapchiKgPerMan / 20) * 100;
+      const fotraShareOf20 = (m.fotraKgPerMan / 20) * 100;
+
+      document.getElementById('res-seeds-total-lbl').textContent = `Total Seeds: ${fmtNum(m.seedsKgPerMan, 2)} kg (${fmtNum(m.seedPct, 1)}%)`;
+      document.getElementById('bar-pure').style.width = `${pureShareOf20}%`;
+      document.getElementById('bar-kapchi').style.width = `${kapchiShareOf20}%`;
+      document.getElementById('bar-fotra').style.width = `${fotraShareOf20}%`;
+
+      document.getElementById('res-pure-kg').textContent = `${fmtNum(m.pureGradeKgPerMan, 2)} kg`;
+      document.getElementById('res-pure-pct-of-seeds').textContent = `${fmtNum(m.pureGradePct, 1)}% of seeds`;
+      document.getElementById('res-kapchi-kg').textContent = `${fmtNum(m.kapchiKgPerMan, 2)} kg`;
+      document.getElementById('res-kapchi-val-small').textContent = `Value: ${fmtINR(m.kapchiValuePerMan, 2)}`;
+      document.getElementById('res-fotra-kg').textContent = `${fmtNum(m.fotraKgPerMan, 2)} kg`;
+      document.getElementById('res-fotra-pct').textContent = `${fmtNum(m.fotraPct, 1)}% (${fmtNum(m.fotraGrams, 1)}g/200g)`;
+
+      document.getElementById('step-f1').textContent = `₹${fmtNum(m.rate20kg, 0)} ÷ 20`;
+      document.getElementById('step-v1').textContent = `${fmtINR(m.perKgRawRate, 2)} / kg`;
+      document.getElementById('step-v2').textContent = `${fmtNum(m.utaro, 1)}g (${fmtNum(m.seedPct, 1)}%) / ${fmtNum(m.fotraGrams, 1)}g (${fmtNum(m.fotraPct, 1)}%)`;
+      document.getElementById('step-f3').textContent = `₹${fmtNum(m.perKgRawRate, 2)} × ${fmtNum(m.kapchiKgPerMan, 2)} kg`;
+      document.getElementById('step-v3').textContent = fmtINR(m.kapchiValuePerMan, 2);
+      document.getElementById('step-f4').textContent = `₹${fmtNum(m.rate20kg, 0)} − ₹${fmtNum(m.kapchiValuePerMan, 2)}`;
+      document.getElementById('step-v4').textContent = fmtINR(m.netPureCostPerMan, 2);
+      document.getElementById('step-f5').textContent = `₹${fmtNum(m.netPureCostPerMan, 2)} ÷ ${fmtNum(m.pureGradeKgPerMan, 2)} kg`;
+      document.getElementById('step-v5').textContent = `${fmtINR(m.pureGradeRatePerKg, 2)} / kg`;
+      document.getElementById('step-f6').textContent = fmtNum(m.procCost, 2);
+      document.getElementById('step-v6').textContent = `${fmtINR(m.finalPadtarPerKg, 2)} / kg`;
+
+      const baseU = Math.round(m.utaro);
+      const offsets = [-10, -5, -2, 0, 2, 5, 10];
+      const tbody = document.getElementById('sensitivity-tbody');
+      tbody.innerHTML = offsets.map((off) => {
+        const u = Math.min(195, Math.max(80, baseU + off));
+        const rowM = calculatePeanutMetrics(m.rate20kg, u, m.procCost, m.kapchiPct);
+        const isCurrent = off === 0;
+        return `
+          <tr data-apply-utaro="${u}" class="cursor-pointer transition-colors ${isCurrent ? 'bg-agro-50 font-bold text-agro-900' : 'hover:bg-stone-50 text-stone-700'}">
+            <td class="py-2 pr-2">${u}g ${isCurrent ? '<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-agro-700 text-white">Active</span>' : ''}</td>
+            <td class="py-2 px-2">${fmtNum(rowM.seedPct, 1)}%</td>
+            <td class="py-2 px-2">${fmtNum(rowM.pureGradeKgPerMan, 2)} kg</td>
+            <td class="py-2 px-2">${fmtINR(rowM.pureGradeRatePerKg, 2)}</td>
+            <td class="py-2 pl-2 text-right font-bold ${isCurrent ? 'text-agro-800' : 'text-stone-900'}">${fmtINR(rowM.finalPadtarPerKg, 2)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==================== PURCHASE FORM LIVE PREVIEW & EDIT ====================
+    function updatePurchaseFormPreview() {
+      const man = parseFloat(document.getElementById('pur-man').value) || 0;
+      const rate = parseFloat(document.getElementById('pur-rate').value) || 0;
+      const utaro = parseFloat(document.getElementById('pur-utaro').value) || 130;
+      const proc = parseFloat(document.getElementById('pur-proc').value) || 0;
+      const kapchiPct = parseFloat(document.getElementById('pur-kapchi-pct').value);
+      const m = calculatePeanutMetrics(rate, utaro, proc, isNaN(kapchiPct) ? 10 : kapchiPct);
+
+      document.getElementById('pur-prev-amt').textContent = fmtINR(man * rate, 0);
+      document.getElementById('pur-prev-pure').textContent = `${fmtNum(man * m.pureGradeKgPerMan, 2)} kg`;
+      document.getElementById('pur-prev-kapchi').textContent = `${fmtNum(man * m.kapchiKgPerMan, 2)} kg`;
+      document.getElementById('pur-prev-padtar').textContent = `${fmtINR(m.finalPadtarPerKg, 2)}/kg`;
+    }
+
+    function resetPurchaseEditMode() {
+      document.getElementById('pur-edit-id').value = '';
+      document.getElementById('pur-form-heading').textContent = 'Add New Purchase Lot';
+      document.getElementById('pur-submit-btn').innerHTML = `<i data-lucide="plus" class="w-4 h-4"></i> Save Purchase Lot`;
+      document.getElementById('pur-cancel-edit-btn').classList.add('hidden');
+      document.getElementById('pur-party').value = '';
+      document.getElementById('pur-date').value = getTodayISO();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function startEditPurchase(id) {
+      const item = appState.purchases.find((p) => p.id === id);
+      if (!item) return;
+      document.getElementById('pur-edit-id').value = item.id;
+      document.getElementById('pur-date').value = item.date;
+      document.getElementById('pur-party').value = item.party;
+      document.getElementById('pur-man').value = item.qtyMan;
+      document.getElementById('pur-rate').value = item.rate20kg;
+      document.getElementById('pur-utaro').value = item.utaro;
+      document.getElementById('pur-proc').value = item.procCost;
+      document.getElementById('pur-kapchi-pct').value = item.kapchiPct ?? 10;
+      document.getElementById('pur-form-heading').textContent = 'Edit Purchase Lot';
+      document.getElementById('pur-submit-btn').innerHTML = `<i data-lucide="save" class="w-4 h-4"></i> Update Purchase Lot`;
+      document.getElementById('pur-cancel-edit-btn').classList.remove('hidden');
+      updatePurchaseFormPreview();
+      if (window.lucide) window.lucide.createIcons();
+      document.getElementById('purchase-form-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // ==================== SALES FORM LIVE PREVIEW & EDIT ====================
+    function resetSaleEditMode() {
+      document.getElementById('sale-edit-id').value = '';
+      document.getElementById('sale-form-heading').textContent = 'Record New Sale & Auto-Reduce Stock';
+      document.getElementById('sale-submit-btn').innerHTML = `<i data-lucide="check" class="w-4 h-4"></i> Record Sale & Reduce Stock`;
+      document.getElementById('sale-cancel-edit-btn').classList.add('hidden');
+      document.getElementById('sale-buyer').value = '';
+      document.getElementById('sale-date').value = getTodayISO();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function startEditSale(id) {
+      const item = appState.sales.find((s) => s.id === id);
+      if (!item) return;
+      document.getElementById('sale-edit-id').value = item.id;
+      document.getElementById('sale-date').value = item.date;
+      document.getElementById('sale-buyer').value = item.buyer;
+      document.getElementById('sale-product').value = item.productType;
+      document.getElementById('sale-qty').value = item.qtyKg;
+      document.getElementById('sale-rate').value = item.sellRate;
+
+      const ledgerWithoutThis = computeLedger(item.id);
+      updateSaleSourceDropdown(ledgerWithoutThis);
+      document.getElementById('sale-source').value = item.sourceMode || 'fifo';
+      updateSaleFormPreview(ledgerWithoutThis);
+
+      document.getElementById('sale-form-heading').textContent = 'Edit Sale Entry';
+      document.getElementById('sale-submit-btn').innerHTML = `<i data-lucide="save" class="w-4 h-4"></i> Update Sale Entry`;
+      document.getElementById('sale-cancel-edit-btn').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateSaleSourceDropdown(ledger) {
+      const prod = document.getElementById('sale-product').value;
+      const select = document.getElementById('sale-source');
+      const prevVal = select.value;
+      const isPure = prod === 'pure';
+      const totalAvail = isPure ? ledger.totals.remPureKg : ledger.totals.remKapchiKg;
+
+      let html = `<option value="fifo">Auto — Purana Stock Pehle (FIFO) • Avail: ${fmtNum(totalAvail, 2)} kg</option>`;
+      ledger.dateBucketsDesc.forEach((b) => {
+        const avail = isPure ? b.remPureKg : b.remKapchiKg;
+        const rate = isPure ? b.avgPadtar : b.avgKapchiRate;
+        if (avail > 0.01) {
+          html += `<option value="${b.date}">${fmtDateDisplay(b.date)} — Avail: ${fmtNum(avail, 2)} kg (Padtar ${fmtINR(rate, 2)}/kg)</option>`;
+        }
+      });
+      select.innerHTML = html;
+      if (prevVal && Array.from(select.options).some((o) => o.value === prevVal)) {
+        select.value = prevVal;
+      }
+      updateSaleFormPreview(ledger);
+    }
+
+    function updateSaleFormPreview(ledger) {
+      const prod = document.getElementById('sale-product').value;
+      const source = document.getElementById('sale-source').value;
+      const qty = parseFloat(document.getElementById('sale-qty').value) || 0;
+      const sellRate = parseFloat(document.getElementById('sale-rate').value) || 0;
+
+      const sim = simulateSaleAllocation(ledger, prod, source, qty);
+      const rev = qty * sellRate;
+      const estProfit = rev - sim.totalCost;
+
+      document.getElementById('sale-prev-rev').textContent = fmtINR(rev, 0);
+      document.getElementById('sale-prev-cost').textContent = fmtINR(sim.totalCost, 0);
+      const profEl = document.getElementById('sale-prev-profit');
+      profEl.textContent = `${estProfit >= 0 ? '+' : ''}${fmtINR(estProfit, 0)}`;
+      profEl.className = `tabular-nums font-bold ${estProfit >= 0 ? 'text-emerald-700' : 'text-red-600'}`;
+    }
+
+    // ==================== MAIN RENDERER ====================
+    function renderAll() {
+      const ledger = computeLedger();
+      const t = ledger.totals;
+
+      // Sidebar & Mobile Header Stock
+      document.getElementById('sidebar-stock-kg').textContent = `${fmtNum(t.remPureKg, 2)} kg`;
+      document.getElementById('sidebar-kapchi-kg').textContent = `${fmtNum(t.remKapchiKg, 2)} kg`;
+      document.getElementById('sidebar-stock-val').textContent = fmtINR(t.remPureVal + t.remKapchiVal, 0);
+      document.getElementById('mobile-header-stock').textContent = `${fmtNum(t.remPureKg, 0)} / ${fmtNum(t.remKapchiKg, 0)} kg`;
+
+      // Dashboard KPIs
+      document.getElementById('kpi-rem-pure-kg').textContent = `${fmtNum(t.remPureKg, 2)} kg`;
+      document.getElementById('kpi-rem-kapchi-kg').textContent = `${fmtNum(t.remKapchiKg, 1)} kg`;
+      document.getElementById('kpi-rem-val').textContent = fmtINR(t.remPureVal + t.remKapchiVal, 0);
+      document.getElementById('kpi-avg-padtar').innerHTML = `${fmtINR(t.weightedAvgPadtar, 2)}<span class="text-sm font-medium text-stone-400">/kg</span>`;
+      document.getElementById('kpi-total-lots').textContent = `${t.totalLots} lots`;
+      document.getElementById('kpi-total-man').textContent = fmtNum(t.totalMan, 1);
+      document.getElementById('kpi-total-revenue').textContent = fmtINR(t.totalRevenue, 0);
+      document.getElementById('kpi-sold-kg').textContent = `${fmtNum(t.soldPureKg + t.soldKapchiKg, 1)} kg`;
+      document.getElementById('kpi-sales-count').textContent = ledger.salesDesc.length;
+
+      const kpiProfitEl = document.getElementById('kpi-net-profit');
+      kpiProfitEl.textContent = `${t.totalProfit >= 0 ? '+' : ''}${fmtINR(t.totalProfit, 0)}`;
+      kpiProfitEl.className = `text-2xl font-extrabold tabular-nums ${t.totalProfit >= 0 ? 'text-emerald-700' : 'text-red-600'}`;
+      document.getElementById('kpi-profit-margin').textContent = `${fmtNum(t.overallMarginPct, 1)}%`;
+
+      // Dashboard Date-Wise Active Stock List (Pure + Kapchi)
+      const dashDateList = document.getElementById('dashboard-date-stock-list');
+      if (ledger.dateBucketsDesc.length === 0) {
+        dashDateList.innerHTML = `<div class="text-xs text-stone-400 py-6 text-center">No purchase lots recorded yet. Add your first lot!</div>`;
+      } else {
+        dashDateList.innerHTML = ledger.dateBucketsDesc.slice(0, 4).map((b) => {
+          const pctRem = b.totalPureKg > 0 ? Math.round((b.remPureKg / b.totalPureKg) * 100) : 0;
+          return `
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200/70">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold text-stone-900">${fmtDateDisplay(b.date)}</div>
+                  <div class="text-[11px] text-stone-500">${b.lots.length} lot(s) • ${fmtNum(b.totalMan, 1)} Man • Padtar ${fmtINR(b.avgPadtar, 2)}/kg</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs font-extrabold text-agro-800 tabular-nums">Pure: ${fmtNum(b.remPureKg, 1)} kg</div>
+                  <div class="text-[11px] font-semibold text-amber-700 tabular-nums">Kapchi: ${fmtNum(b.remKapchiKg, 1)} kg</div>
+                </div>
+              </div>
+              <div class="mt-2 w-full h-1.5 rounded-full bg-stone-200 overflow-hidden">
+                <div class="h-full bg-agro-600 rounded-full" style="width: ${pctRem}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Dashboard Recent Sales List
+      const dashSalesList = document.getElementById('dashboard-recent-sales');
+      if (ledger.salesDesc.length === 0) {
+        dashSalesList.innerHTML = `<div class="text-xs text-stone-400 py-6 text-center">No sales recorded yet.</div>`;
+      } else {
+        dashSalesList.innerHTML = ledger.salesDesc.slice(0, 4).map((s) => `
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200/70 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-stone-900 truncate">${escapeHtml(s.buyer)}</div>
+              <div class="text-[11px] text-stone-500">${fmtDateDisplay(s.date)} • ${s.productType === 'pure' ? 'Pure Grade' : 'Kapchi Fada'} • ${fmtNum(s.qtyKg, 1)} kg @ ${fmtINR(s.sellRate, 2)}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-xs font-extrabold text-stone-900 tabular-nums">${fmtINR(s.revenue, 0)}</div>
+              <div class="text-[11px] font-bold tabular-nums ${s.profit >= 0 ? 'text-emerald-700' : 'text-red-600'}">${s.profit >= 0 ? '+' : ''}${fmtINR(s.profit, 0)}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      if (activeTab === 'dashboard') {
+        renderCharts(ledger);
+      }
+
+      // Purchase Tab Summary Strip
+      document.getElementById('pur-sum-man').textContent = `${fmtNum(t.totalMan, 1)} Man`;
+      document.getElementById('pur-sum-raw-kg').textContent = `${fmtNum(t.totalRawKg, 0)} kg raw`;
+      document.getElementById('pur-sum-raw-amt').textContent = fmtINR(t.totalRawAmt, 0);
+      document.getElementById('pur-sum-pure-kg').textContent = `${fmtNum(t.totalPureBoughtKg, 2)} kg`;
+      document.getElementById('pur-sum-rem-pure').textContent = `Rem: ${fmtNum(t.remPureKg, 2)} kg`;
+      document.getElementById('pur-sum-kapchi-kg').textContent = `${fmtNum(t.totalKapchiBoughtKg, 2)} kg`;
+      document.getElementById('pur-sum-kapchi-val').textContent = `Rem: ${fmtNum(t.remKapchiKg, 2)} kg`;
+      document.getElementById('pur-sum-avg-padtar').textContent = `${fmtINR(t.weightedAvgPadtar, 2)}/kg`;
+
+      renderPurchasesLists(ledger);
+
+      // Sales Tab Summary & Table
+      document.getElementById('sale-kpi-avail-pure').textContent = `${fmtNum(t.remPureKg, 2)} kg`;
+      document.getElementById('sale-kpi-avail-kapchi').textContent = `Kapchi: ${fmtNum(t.remKapchiKg, 2)} kg`;
+      document.getElementById('sale-kpi-sold-qty').textContent = `${fmtNum(t.soldPureKg + t.soldKapchiKg, 2)} kg`;
+      document.getElementById('sale-kpi-count').textContent = `${ledger.salesDesc.length} sales recorded`;
+      document.getElementById('sale-kpi-rev').textContent = fmtINR(t.totalRevenue, 0);
+      document.getElementById('sale-kpi-cogs').textContent = `Padtar Cost: ${fmtINR(t.totalCOGS, 0)}`;
+      const sProfEl = document.getElementById('sale-kpi-profit');
+      sProfEl.textContent = `${t.totalProfit >= 0 ? '+' : ''}${fmtINR(t.totalProfit, 0)}`;
+      sProfEl.className = `text-lg font-extrabold mt-1 tabular-nums ${t.totalProfit >= 0 ? 'text-emerald-700' : 'text-red-600'}`;
+      document.getElementById('sale-kpi-margin').textContent = `Margin: ${fmtNum(t.overallMarginPct, 1)}%`;
+
+      const editingSaleId = document.getElementById('sale-edit-id').value;
+      updateSaleSourceDropdown(editingSaleId ? computeLedger(editingSaleId) : ledger);
+      renderSalesTable(ledger);
+
+      // Reports Balance Sheet
+      renderReportsTable(ledger);
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderPurchasesLists(ledger) {
+      const q = (document.getElementById('pur-search').value || '').trim().toLowerCase();
+
+      const dateContainer = document.getElementById('purchases-date-view');
+      const filteredBuckets = ledger.dateBucketsDesc.filter((b) => {
+        if (!q) return true;
+        if (b.date.includes(q) || fmtDateDisplay(b.date).toLowerCase().includes(q)) return true;
+        return b.lots.some((l) => l.party.toLowerCase().includes(q));
+      });
+
+      if (filteredBuckets.length === 0) {
+        dateContainer.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-xs text-stone-400">No purchase lots match your filter.</div>`;
+      } else {
+        dateContainer.innerHTML = filteredBuckets.map((b) => {
+          const isOpen = expandedDates.has(b.date) || filteredBuckets.length <= 2;
+          return `
+            <div class="glass-card rounded-2xl overflow-hidden">
+              <div class="p-4 sm:p-5 bg-gradient-to-r from-stone-50 to-white border-b border-stone-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <button type="button" data-toggle-date="${b.date}" class="toggle-date-btn w-8 h-8 rounded-lg bg-agro-100 text-agro-800 flex items-center justify-center shrink-0 hover:bg-agro-200 transition-colors">
+                    <i data-lucide="${isOpen ? 'chevron-down' : 'chevron-right'}" class="w-4 h-4"></i>
+                  </button>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h4 class="text-sm font-extrabold text-stone-900">${fmtDateDisplay(b.date)}</h4>
+                      <span class="px-2 py-0.5 rounded-full bg-agro-100 text-agro-800 text-[10px] font-bold">${b.lots.length} Lot${b.lots.length > 1 ? 's' : ''}</span>
+                    </div>
+                    <div class="text-xs text-stone-500 mt-0.5 tabular-nums">
+                      Total Raw: <strong>${fmtNum(b.totalMan, 1)} Man</strong> (${fmtINR(b.totalRawAmt, 0)}) • Combined Avg Padtar: <strong class="text-agro-800">${fmtINR(b.avgPadtar, 2)}/kg</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 text-xs tabular-nums bg-white p-2.5 rounded-xl border border-stone-200/80">
+                  <div>
+                    <div class="text-[10px] text-stone-400 uppercase font-semibold">Pure Bought</div>
+                    <div class="font-bold text-stone-800">${fmtNum(b.totalPureKg, 1)} kg</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-stone-400 uppercase font-semibold">Pure Rem.</div>
+                    <div class="font-extrabold text-agro-700">${fmtNum(b.remPureKg, 1)} kg</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-stone-400 uppercase font-semibold">Kapchi Bought</div>
+                    <div class="font-bold text-stone-800">${fmtNum(b.totalKapchiKg, 1)} kg</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-stone-400 uppercase font-semibold">Kapchi Rem.</div>
+                    <div class="font-extrabold text-amber-700">${fmtNum(b.remKapchiKg, 1)} kg</div>
+                  </div>
+                </div>
+              </div>
+              <div class="${isOpen ? '' : 'hidden'} overflow-x-auto">
+                <table class="w-full text-xs text-left">
+                  <thead class="bg-stone-50/70 text-stone-500 uppercase text-[10px] border-b border-stone-100">
+                    <tr>
+                      <th class="py-2.5 px-4">Party / Source</th>
+                      <th class="py-2.5 px-2 text-right">Man</th>
+                      <th class="py-2.5 px-2 text-right">Rate/20kg</th>
+                      <th class="py-2.5 px-2 text-right">Utaro</th>
+                      <th class="py-2.5 px-2 text-right">Kapchi (kg)</th>
+                      <th class="py-2.5 px-2 text-right">Pure (kg)</th>
+                      <th class="py-2.5 px-2 text-right">Pure Rate</th>
+                      <th class="py-2.5 px-2 text-right">Final Padtar</th>
+                      <th class="py-2.5 px-2 text-right">Raw Rakam</th>
+                      <th class="py-2.5 px-4 text-center">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-stone-100 tabular-nums">
+                    ${b.lots.map((l) => `
+                      <tr class="hover:bg-stone-50/80">
+                        <td class="py-2.5 px-4 font-semibold text-stone-800">${escapeHtml(l.party)}</td>
+                        <td class="py-2.5 px-2 text-right font-bold">${fmtNum(l.qtyMan, 1)}</td>
+                        <td class="py-2.5 px-2 text-right">${fmtINR(l.rate20kg, 0)}</td>
+                        <td class="py-2.5 px-2 text-right"><span class="px-1.5 py-0.5 rounded bg-stone-100 font-semibold">${fmtNum(l.utaro, 1)}g</span></td>
+                        <td class="py-2.5 px-2 text-right text-amber-700">${fmtNum(l.totalKapchiKg, 1)}</td>
+                        <td class="py-2.5 px-2 text-right font-bold text-agro-700">${fmtNum(l.totalPureKg, 1)}</td>
+                        <td class="py-2.5 px-2 text-right">${fmtINR(l.metrics.pureGradeRatePerKg, 2)}</td>
+                        <td class="py-2.5 px-2 text-right font-extrabold text-agro-900">${fmtINR(l.metrics.finalPadtarPerKg, 2)}</td>
+                        <td class="py-2.5 px-2 text-right font-semibold">${fmtINR(l.rawAmount, 0)}</td>
+                        <td class="py-2.5 px-4 text-center whitespace-nowrap">
+                          <button type="button" data-edit-purchase="${l.id}" class="edit-purchase-btn text-stone-400 hover:text-agro-700 p-1 rounded-lg hover:bg-agro-50 transition-colors" title="Edit lot">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                          </button>
+                          <button type="button" data-del-purchase="${l.id}" class="del-purchase-btn text-stone-400 hover:text-red-600 p-1 rounded-lg hover:bg-red-50 transition-colors" title="Delete lot">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const filteredLots = ledger.lots.filter((l) => {
+        if (!q) return true;
+        return l.party.toLowerCase().includes(q) || l.date.includes(q) || fmtDateDisplay(l.date).toLowerCase().includes(q);
+      });
+      const allTbody = document.getElementById('purchases-all-tbody');
+      if (filteredLots.length === 0) {
+        allTbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-stone-400">No purchase lots found.</td></tr>`;
+      } else {
+        allTbody.innerHTML = filteredLots.map((l) => `
+          <tr class="hover:bg-stone-50">
+            <td class="py-3 px-4 font-medium text-stone-600 whitespace-nowrap">${fmtDateDisplay(l.date)}</td>
+            <td class="py-3 px-3 font-semibold text-stone-900">${escapeHtml(l.party)}</td>
+            <td class="py-3 px-3 text-right font-bold">${fmtNum(l.qtyMan, 1)}</td>
+            <td class="py-3 px-3 text-right">${fmtINR(l.rate20kg, 0)}</td>
+            <td class="py-3 px-3 text-right">${fmtNum(l.utaro, 1)}g</td>
+            <td class="py-3 px-3 text-right text-amber-700">${fmtNum(l.totalKapchiKg, 1)}</td>
+            <td class="py-3 px-3 text-right font-bold text-agro-700">${fmtNum(l.totalPureKg, 1)}</td>
+            <td class="py-3 px-3 text-right font-extrabold text-agro-900">${fmtINR(l.metrics.finalPadtarPerKg, 2)}</td>
+            <td class="py-3 px-3 text-right font-semibold">${fmtINR(l.rawAmount, 0)}</td>
+            <td class="py-3 px-4 text-center whitespace-nowrap">
+              <button type="button" data-edit-purchase="${l.id}" class="edit-purchase-btn text-stone-400 hover:text-agro-700 p-1 rounded-lg hover:bg-agro-50 transition-colors" title="Edit lot">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" data-del-purchase="${l.id}" class="del-purchase-btn text-stone-400 hover:text-red-600 p-1 rounded-lg hover:bg-red-50 transition-colors" title="Delete lot">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function renderSalesTable(ledger) {
+      const tbody = document.getElementById('sales-tbody');
+      const filteredSales = ledger.salesDesc.filter((s) => salesProductFilter === 'all' || s.productType === salesProductFilter);
+
+      if (filteredSales.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-stone-400">No sales found for this filter.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filteredSales.map((s) => {
+        const allocText = s.allocations.length > 0
+          ? s.allocations.map((a) => `${fmtDateDisplay(a.date)} (${fmtNum(a.qtyKg, 0)}kg)`).join(', ')
+          : 'No stock matched';
+        const profitPerKg = s.qtyKg > 0 ? s.profit / s.qtyKg : 0;
+        return `
+          <tr class="hover:bg-stone-50">
+            <td class="py-3 px-4 font-medium text-stone-600 whitespace-nowrap">${fmtDateDisplay(s.date)}</td>
+            <td class="py-3 px-3 font-semibold text-stone-900">${escapeHtml(s.buyer)}</td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-bold ${s.productType === 'pure' ? 'bg-agro-100 text-agro-800' : 'bg-amber-100 text-amber-800'}">
+                ${s.productType === 'pure' ? 'Pure Grade' : 'Kapchi Fada'}
+              </span>
+            </td>
+            <td class="py-3 px-3 text-[11px] text-stone-500 max-w-[200px] truncate" title="${escapeHtml(allocText)}">${escapeHtml(allocText)}</td>
+            <td class="py-3 px-3 text-right font-bold whitespace-nowrap">${fmtNum(s.qtyKg, 1)}</td>
+            <td class="py-3 px-3 text-right whitespace-nowrap">${fmtINR(s.sellRate, 2)}</td>
+            <td class="py-3 px-3 text-right font-bold text-stone-900 whitespace-nowrap">${fmtINR(s.revenue, 0)}</td>
+            <td class="py-3 px-3 text-right text-stone-600 whitespace-nowrap">${fmtINR(s.cogs, 0)}</td>
+            <td class="py-3 px-3 text-right whitespace-nowrap">
+              <div class="font-extrabold ${s.profit >= 0 ? 'text-emerald-700' : 'text-red-600'}">${s.profit >= 0 ? '+' : ''}${fmtINR(s.profit, 0)}</div>
+              <div class="text-[10px] text-stone-400">${profitPerKg >= 0 ? '+' : ''}${fmtINR(profitPerKg, 2)}/kg</div>
+            </td>
+            <td class="py-3 px-4 text-center whitespace-nowrap">
+              <button type="button" data-edit-sale="${s.id}" class="edit-sale-btn text-stone-400 hover:text-amber-700 p-1 rounded-lg hover:bg-amber-50 transition-colors" title="Edit sale">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" data-del-sale="${s.id}" class="del-sale-btn text-stone-400 hover:text-red-600 p-1 rounded-lg hover:bg-red-50 transition-colors" title="Delete sale & restore stock">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderReportsTable(ledger) {
+      const tbody = document.getElementById('reports-balance-tbody');
+      const tfoot = document.getElementById('reports-balance-tfoot');
+      const t = ledger.totals;
+
+      const periodColTitle = { day: 'Date', week: 'Week', month: 'Month', year: 'Year' };
+      document.getElementById('report-col-period').textContent = periodColTitle[reportPeriodFilter] || 'Period';
+
+      const grouped = aggregateBucketsByPeriod(ledger.dateBucketsAsc, reportPeriodFilter).reverse();
+
+      if (grouped.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="11" class="py-8 text-center text-stone-400">No inventory data available.</td></tr>`;
+        tfoot.innerHTML = '';
+        return;
+      }
+
+      tbody.innerHTML = grouped.map((g) => `
+        <tr class="hover:bg-stone-50">
+          <td class="py-3 px-4 font-bold text-stone-900 whitespace-nowrap">${escapeHtml(g.label)}</td>
+          <td class="py-3 px-2 text-right">${g.lotsCount}</td>
+          <td class="py-3 px-2 text-right">${fmtNum(g.totalMan, 1)}</td>
+          <td class="py-3 px-2 text-right font-semibold text-agro-800">${fmtINR(g.avgPadtar, 2)}</td>
+          <td class="py-3 px-2 text-right">${fmtNum(g.totalPureKg, 1)}</td>
+          <td class="py-3 px-2 text-right text-amber-700">${fmtNum(g.soldPureKg, 1)}</td>
+          <td class="py-3 px-2 text-right font-bold text-agro-700">${fmtNum(g.remPureKg, 1)}</td>
+          <td class="py-3 px-2 text-right">${fmtNum(g.totalKapchiKg, 1)}</td>
+          <td class="py-3 px-2 text-right text-amber-700">${fmtNum(g.soldKapchiKg, 1)}</td>
+          <td class="py-3 px-2 text-right font-bold text-amber-800">${fmtNum(g.remKapchiKg, 1)}</td>
+          <td class="py-3 px-4 text-right font-bold text-stone-900">${fmtINR(g.remTotalVal, 0)}</td>
+        </tr>
+      `).join('');
+
+      tfoot.innerHTML = `
+        <tr>
+          <td class="py-3 px-4">GRAND TOTAL</td>
+          <td class="py-3 px-2 text-right">${t.totalLots}</td>
+          <td class="py-3 px-2 text-right">${fmtNum(t.totalMan, 1)}</td>
+          <td class="py-3 px-2 text-right text-agro-900">${fmtINR(t.weightedAvgPadtar, 2)}</td>
+          <td class="py-3 px-2 text-right">${fmtNum(t.totalPureBoughtKg, 1)}</td>
+          <td class="py-3 px-2 text-right text-amber-800">${fmtNum(t.soldPureKg, 1)}</td>
+          <td class="py-3 px-2 text-right text-agro-900">${fmtNum(t.remPureKg, 1)}</td>
+          <td class="py-3 px-2 text-right">${fmtNum(t.totalKapchiBoughtKg, 1)}</td>
+          <td class="py-3 px-2 text-right text-amber-800">${fmtNum(t.soldKapchiKg, 1)}</td>
+          <td class="py-3 px-2 text-right text-amber-900">${fmtNum(t.remKapchiKg, 1)}</td>
+          <td class="py-3 px-4 text-right text-agro-900">${fmtINR(t.remPureVal + t.remKapchiVal, 0)}</td>
+        </tr>
+      `;
+    }
+
+    // ==================== CHARTS (PURE / KAPCHI / BOTH + DAY / WEEK / MONTH / YEAR) ====================
+    function renderCharts(ledger) {
+      if (typeof Chart === 'undefined') return;
+
+      const grouped = aggregateBucketsByPeriod(ledger.dateBucketsAsc, dashPeriodFilter);
+      const periodName = { day: 'Day', week: 'Week', month: 'Month', year: 'Year' }[dashPeriodFilter];
+      const prodName = { pure: 'Pure Grade', kapchi: 'Kapchi Fada', both: 'Pure + Kapchi (Total Seeds)' }[dashProductFilter];
+
+      document.getElementById('chart-flow-title').textContent = `${periodName}-Wise Stock Flow (${prodName} kg)`;
+      document.getElementById('chart-flow-sub').textContent = `Purchased vs Sold vs Remaining grouped by ${periodName.toLowerCase()}`;
+      document.getElementById('chart-flow-badge').textContent = `${dashProductFilter === 'both' ? 'Both Seeds' : prodName} • ${periodName}`;
+
+      document.getElementById('chart-trend-title').textContent =
+        dashProductFilter === 'kapchi'
+          ? `${periodName}-Wise Avg Kapchi Rate (₹/kg)`
+          : dashProductFilter === 'both'
+            ? `${periodName}-Wise Blended Seed Cost (₹/kg)`
+            : `${periodName}-Wise Avg Final Padtar (₹/kg)`;
+      document.getElementById('chart-trend-sub').textContent = `Weighted average cost per kg by ${periodName.toLowerCase()}`;
+
+      const labels = grouped.map((g) => g.label);
+      const boughtData = grouped.map((g) => {
+        if (dashProductFilter === 'pure') return Number(g.totalPureKg.toFixed(1));
+        if (dashProductFilter === 'kapchi') return Number(g.totalKapchiKg.toFixed(1));
+        return Number((g.totalPureKg + g.totalKapchiKg).toFixed(1));
+      });
+      const soldData = grouped.map((g) => {
+        if (dashProductFilter === 'pure') return Number(g.soldPureKg.toFixed(1));
+        if (dashProductFilter === 'kapchi') return Number(g.soldKapchiKg.toFixed(1));
+        return Number((g.soldPureKg + g.soldKapchiKg).toFixed(1));
+      });
+      const remData = grouped.map((g) => {
+        if (dashProductFilter === 'pure') return Number(g.remPureKg.toFixed(1));
+        if (dashProductFilter === 'kapchi') return Number(g.remKapchiKg.toFixed(1));
+        return Number((g.remPureKg + g.remKapchiKg).toFixed(1));
+      });
+      const trendData = grouped.map((g) => {
+        if (dashProductFilter === 'pure') return Number(g.avgPadtar.toFixed(2));
+        if (dashProductFilter === 'kapchi') return Number(g.avgKapchiRate.toFixed(2));
+        return Number(g.avgCombinedRate.toFixed(2));
+      });
+
+      const primaryColor = dashProductFilter === 'kapchi' ? '#F59E0B' : '#059669';
+      const darkColor = dashProductFilter === 'kapchi' ? '#92400E' : '#064E3B';
+
+      const ctx1 = document.getElementById('chart-stock-flow').getContext('2d');
+      if (stockFlowChart) stockFlowChart.destroy();
+      stockFlowChart = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels: labels.length ? labels : ['No Data'],
+          datasets: [
+            { label: 'Purchased (kg)', data: boughtData.length ? boughtData : [0], backgroundColor: primaryColor, borderRadius: 6 },
+            { label: 'Sold (kg)', data: soldData.length ? soldData : [0], backgroundColor: '#EA580C', borderRadius: 6 },
+            { label: 'Remaining (kg)', data: remData.length ? remData : [0], backgroundColor: darkColor, borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } }
+          },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#F5F5F4' }, ticks: { font: { size: 10 } } },
+            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+
+      const ctx2 = document.getElementById('chart-padtar-trend').getContext('2d');
+      if (padtarTrendChart) padtarTrendChart.destroy();
+      padtarTrendChart = new Chart(ctx2, {
+        type: 'line',
+        data: {
+          labels: labels.length ? labels : ['No Data'],
+          datasets: [{
+            label: dashProductFilter === 'kapchi' ? 'Avg Kapchi Rate (₹/kg)' : 'Weighted Avg Padtar (₹/kg)',
+            data: trendData.length ? trendData : [0],
+            borderColor: '#D97706',
+            backgroundColor: 'rgba(217, 119, 6, 0.12)',
+            borderWidth: 2.5,
+            pointBackgroundColor: '#065F46',
+            pointRadius: 4,
+            fill: true,
+            tension: 0.35
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } }
+          },
+          scales: {
+            y: { grid: { color: '#F5F5F4' }, ticks: { font: { size: 10 }, callback: (v) => '₹' + v } },
+            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    // ==================== EXPORT HELPERS ====================
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportPurchasesCSV() {
+      const ledger = computeLedger();
+      const headers = ['Date', 'Party', 'Qty_Man', 'Rate_20kg', 'Utaro_g', 'Proc_Cost_Kg', 'Kapchi_Pct', 'Kapchi_kg', 'Pure_Grade_kg', 'Pure_Rate_Kg', 'Final_Padtar_Kg', 'Raw_Rakam_INR'];
+      const rows = ledger.lots.map((l) => [
+        l.date, `"${l.party.replace(/"/g, '""')}"`, l.qtyMan, l.rate20kg, l.utaro, l.procCost, l.kapchiPct,
+        l.totalKapchiKg.toFixed(2), l.totalPureKg.toFixed(2), l.metrics.pureGradeRatePerKg.toFixed(2),
+        l.metrics.finalPadtarPerKg.toFixed(2), l.rawAmount.toFixed(2)
+      ]);
+      const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+      downloadFile(`uma_agro_purchases_${getTodayISO()}.csv`, csv, 'text/csv;charset=utf-8;');
+      showToast('Purchases CSV downloaded');
+    }
+
+    function exportSalesCSV() {
+      const ledger = computeLedger();
+      const headers = ['Sale_Date', 'Buyer', 'Product', 'Source_Mode', 'Qty_Kg', 'Sell_Rate_Kg', 'Revenue_INR', 'Padtar_Cost_INR', 'Profit_INR'];
+      const rows = ledger.salesDesc.map((s) => [
+        s.date, `"${s.buyer.replace(/"/g, '""')}"`, s.productType, s.sourceMode,
+        s.qtyKg.toFixed(2), s.sellRate.toFixed(2), s.revenue.toFixed(2), s.cogs.toFixed(2), s.profit.toFixed(2)
+      ]);
+      const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+      downloadFile(`uma_agro_sales_${getTodayISO()}.csv`, csv, 'text/csv;charset=utf-8;');
+      showToast('Sales CSV downloaded');
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    function initEvents() {
+      // Navigation buttons
+      document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('.goto-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+      });
+
+      document.getElementById('quick-add-purchase-btn').addEventListener('click', () => {
+        switchTab('purchases');
+        document.getElementById('pur-party').focus();
+      });
+      document.getElementById('mobile-quick-purchase').addEventListener('click', () => {
+        switchTab('purchases');
+        document.getElementById('pur-party').focus();
+      });
+      document.getElementById('quick-add-sale-btn').addEventListener('click', () => {
+        switchTab('sales');
+        document.getElementById('sale-buyer').focus();
+      });
+      document.getElementById('mobile-quick-sale').addEventListener('click', () => {
+        switchTab('sales');
+        document.getElementById('sale-buyer').focus();
+      });
+
+      // Dashboard Product & Period Filters
+      document.getElementById('dash-product-filter').addEventListener('click', (e) => {
+        const btn = e.target.closest('.dash-prod-btn');
+        if (!btn) return;
+        dashProductFilter = btn.dataset.prod;
+        document.querySelectorAll('.dash-prod-btn').forEach((b) => {
+          b.className = `dash-prod-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${b.dataset.prod === dashProductFilter ? 'pill-active' : 'pill-inactive'}`;
+        });
+        renderCharts(computeLedger());
+      });
+
+      document.getElementById('dash-period-filter').addEventListener('click', (e) => {
+        const btn = e.target.closest('.dash-period-btn');
+        if (!btn) return;
+        dashPeriodFilter = btn.dataset.period;
+        document.querySelectorAll('.dash-period-btn').forEach((b) => {
+          b.className = `dash-period-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${b.dataset.period === dashPeriodFilter ? 'pill-active' : 'pill-inactive'}`;
+        });
+        renderCharts(computeLedger());
+      });
+
+      // Reports Period Filter
+      document.getElementById('report-period-filter').addEventListener('click', (e) => {
+        const btn = e.target.closest('.report-period-btn');
+        if (!btn) return;
+        reportPeriodFilter = btn.dataset.rperiod;
+        document.querySelectorAll('.report-period-btn').forEach((b) => {
+          b.className = `report-period-btn px-2.5 py-1 rounded-lg text-xs font-bold ${b.dataset.rperiod === reportPeriodFilter ? 'pill-active' : 'pill-inactive'}`;
+        });
+        renderReportsTable(computeLedger());
+      });
+
+      // Sales Ledger Product Filter
+      document.getElementById('sales-product-filter').addEventListener('click', (e) => {
+        const btn = e.target.closest('.sales-filter-btn');
+        if (!btn) return;
+        salesProductFilter = btn.dataset.sf;
+        document.querySelectorAll('.sales-filter-btn').forEach((b) => {
+          b.className = `sales-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold ${b.dataset.sf === salesProductFilter ? 'pill-active' : 'pill-inactive'}`;
+        });
+        renderSalesTable(computeLedger());
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      // Calculator Inputs
+      ['calc-rate20', 'calc-proc', 'calc-kapchi-pct'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderCalculator);
+      });
+      const utaroInput = document.getElementById('calc-utaro');
+      const utaroSlider = document.getElementById('calc-utaro-slider');
+      utaroInput.addEventListener('input', () => {
+        const v = parseFloat(utaroInput.value);
+        if (!isNaN(v)) utaroSlider.value = Math.min(180, Math.max(80, v));
+        renderCalculator();
+      });
+      utaroSlider.addEventListener('input', () => {
+        utaroInput.value = utaroSlider.value;
+        renderCalculator();
+      });
+
+      document.getElementById('utaro-presets').addEventListener('click', (e) => {
+        const btn = e.target.closest('.preset-utaro-btn');
+        if (!btn) return;
+        utaroInput.value = btn.dataset.utaro;
+        utaroSlider.value = btn.dataset.utaro;
+        renderCalculator();
+      });
+
+      document.getElementById('sensitivity-tbody').addEventListener('click', (e) => {
+        const row = e.target.closest('tr[data-apply-utaro]');
+        if (!row) return;
+        utaroInput.value = row.dataset.applyUtaro;
+        utaroSlider.value = Math.min(180, Math.max(80, parseFloat(row.dataset.applyUtaro)));
+        renderCalculator();
+      });
+
+      document.getElementById('calc-reset-btn').addEventListener('click', () => {
+        document.getElementById('calc-rate20').value = 1450;
+        utaroInput.value = 130;
+        utaroSlider.value = 130;
+        document.getElementById('calc-proc').value = 3;
+        document.getElementById('calc-kapchi-pct').value = 10;
+        renderCalculator();
+        showToast('Calculator reset to standard values', 'info');
+      });
+
+      // Calculator -> Save directly to Purchase Inventory
+      document.getElementById('calc-add-to-inv-btn').addEventListener('click', () => {
+        const qtyMan = parseFloat(document.getElementById('calc-save-man').value);
+        const date = document.getElementById('calc-save-date').value || getTodayISO();
+        const party = (document.getElementById('calc-save-party').value || '').trim() || 'Direct Yard Lot';
+        const rate20kg = parseFloat(document.getElementById('calc-rate20').value) || 0;
+        const utaro = parseFloat(document.getElementById('calc-utaro').value) || 130;
+        const procCost = parseFloat(document.getElementById('calc-proc').value) || 0;
+        const kapchiPct = parseFloat(document.getElementById('calc-kapchi-pct').value);
+
+        if (!qtyMan || qtyMan <= 0 || rate20kg <= 0) {
+          showToast('Enter valid Rate and Quantity (Man)', 'error');
+          return;
+        }
+        appState.purchases.push({
+          id: 'p_' + Date.now(),
+          date,
+          party,
+          qtyMan,
+          rate20kg,
+          utaro,
+          procCost,
+          kapchiPct: isNaN(kapchiPct) ? 10 : kapchiPct
+        });
+        expandedDates.add(date);
+        saveState();
+        document.getElementById('calc-save-party').value = '';
+        renderAll();
+        showToast(`Added ${qtyMan} Man lot (${party}) to ${fmtDateDisplay(date)}`);
+      });
+
+      // Purchase Form live preview & submit
+      ['pur-man', 'pur-rate', 'pur-utaro', 'pur-proc', 'pur-kapchi-pct'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updatePurchaseFormPreview);
+      });
+
+      document.getElementById('pur-cancel-edit-btn').addEventListener('click', resetPurchaseEditMode);
+
+      document.getElementById('purchase-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('pur-edit-id').value;
+        const date = document.getElementById('pur-date').value || getTodayISO();
+        const party = document.getElementById('pur-party').value.trim();
+        const qtyMan = parseFloat(document.getElementById('pur-man').value);
+        const rate20kg = parseFloat(document.getElementById('pur-rate').value);
+        const utaro = parseFloat(document.getElementById('pur-utaro').value);
+        const procCost = parseFloat(document.getElementById('pur-proc').value) || 0;
+        const kapchiPct = parseFloat(document.getElementById('pur-kapchi-pct').value);
+
+        if (!party || !qtyMan || qtyMan <= 0 || !rate20kg || rate20kg <= 0) {
+          showToast('Please fill all purchase lot fields accurately', 'error');
+          return;
+        }
+
+        const payload = {
+          date,
+          party,
+          qtyMan,
+          rate20kg,
+          utaro,
+          procCost,
+          kapchiPct: isNaN(kapchiPct) ? 10 : kapchiPct
+        };
+
+        if (editId) {
+          const idx = appState.purchases.findIndex((p) => p.id === editId);
+          if (idx !== -1) {
+            appState.purchases[idx] = { id: editId, ...payload };
+            showToast(`Updated lot: ${party}`);
+          }
+          resetPurchaseEditMode();
+        } else {
+          appState.purchases.push({ id: 'p_' + Date.now(), ...payload });
+          showToast(`Saved ${qtyMan} Man lot from ${party}`);
+          document.getElementById('pur-party').value = '';
+        }
+
+        expandedDates.add(date);
+        saveState();
+        renderAll();
+      });
+
+      // Purchase View Mode Toggle
+      const btnModeDate = document.getElementById('pur-mode-date');
+      const btnModeAll = document.getElementById('pur-mode-all');
+      btnModeDate.addEventListener('click', () => {
+        purchaseViewMode = 'date';
+        btnModeDate.className = 'px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-900 shadow-sm transition-all';
+        btnModeAll.className = 'px-4 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 transition-all';
+        document.getElementById('purchases-date-view').classList.remove('hidden');
+        document.getElementById('purchases-all-view').classList.add('hidden');
+      });
+      btnModeAll.addEventListener('click', () => {
+        purchaseViewMode = 'all';
+        btnModeAll.className = 'px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-900 shadow-sm transition-all';
+        btnModeDate.className = 'px-4 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 transition-all';
+        document.getElementById('purchases-date-view').classList.add('hidden');
+        document.getElementById('purchases-all-view').classList.remove('hidden');
+      });
+
+      document.getElementById('pur-search').addEventListener('input', () => {
+        renderPurchasesLists(computeLedger());
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      // Delegated Purchase Expand, Edit & Delete
+      document.getElementById('view-purchases').addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('.toggle-date-btn');
+        if (toggleBtn) {
+          const d = toggleBtn.dataset.toggleDate;
+          if (expandedDates.has(d)) expandedDates.delete(d);
+          else expandedDates.add(d);
+          renderPurchasesLists(computeLedger());
+          if (window.lucide) window.lucide.createIcons();
+          return;
+        }
+        const editBtn = e.target.closest('.edit-purchase-btn');
+        if (editBtn) {
+          startEditPurchase(editBtn.dataset.editPurchase);
+          return;
+        }
+        const delBtn = e.target.closest('.del-purchase-btn');
+        if (delBtn) {
+          const id = delBtn.dataset.delPurchase;
+          openConfirmModal('Delete Purchase Lot?', 'This will remove the lot and recalculate date-wise & overall stock balances.', () => {
+            appState.purchases = appState.purchases.filter((p) => p.id !== id);
+            if (document.getElementById('pur-edit-id').value === id) resetPurchaseEditMode();
+            saveState();
+            renderAll();
+            showToast('Purchase lot deleted', 'info');
+          });
+        }
+      });
+
+      // Sales Form listeners
+      document.getElementById('sale-cancel-edit-btn').addEventListener('click', () => {
+        resetSaleEditMode();
+        renderAll();
+      });
+
+      document.getElementById('sale-product').addEventListener('change', () => {
+        const editId = document.getElementById('sale-edit-id').value;
+        const ledger = editId ? computeLedger(editId) : computeLedger();
+        const isPure = document.getElementById('sale-product').value === 'pure';
+        if (!editId) document.getElementById('sale-rate').value = isPure ? '124' : '78';
+        updateSaleSourceDropdown(ledger);
+      });
+
+      ['sale-source', 'sale-qty', 'sale-rate'].forEach((id) => {
+        const handler = () => {
+          const editId = document.getElementById('sale-edit-id').value;
+          const ledger = editId ? computeLedger(editId) : computeLedger();
+          updateSaleFormPreview(ledger);
+        };
+        document.getElementById(id).addEventListener('input', handler);
+        document.getElementById(id).addEventListener('change', handler);
+      });
+
+      document.getElementById('sale-max-btn').addEventListener('click', () => {
+        const editId = document.getElementById('sale-edit-id').value;
+        const ledger = editId ? computeLedger(editId) : computeLedger();
+        const prod = document.getElementById('sale-product').value;
+        const source = document.getElementById('sale-source').value;
+        const isPure = prod === 'pure';
+        let maxQty = isPure ? ledger.totals.remPureKg : ledger.totals.remKapchiKg;
+        if (source && source !== 'fifo') {
+          const bucket = ledger.dateBucketsAsc.find((b) => b.date === source);
+          if (bucket) maxQty = isPure ? bucket.remPureKg : bucket.remKapchiKg;
+        }
+        document.getElementById('sale-qty').value = Math.max(0, Number(maxQty.toFixed(2)));
+        updateSaleFormPreview(ledger);
+      });
+
+      document.getElementById('sale-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('sale-edit-id').value;
+        const ledger = editId ? computeLedger(editId) : computeLedger();
+        const date = document.getElementById('sale-date').value || getTodayISO();
+        const buyer = document.getElementById('sale-buyer').value.trim();
+        const productType = document.getElementById('sale-product').value;
+        const sourceMode = document.getElementById('sale-source').value || 'fifo';
+        const qtyKg = parseFloat(document.getElementById('sale-qty').value);
+        const sellRate = parseFloat(document.getElementById('sale-rate').value);
+        const isPure = productType === 'pure';
+
+        const totalAvail = isPure ? ledger.totals.remPureKg : ledger.totals.remKapchiKg;
+        if (!buyer || !qtyKg || qtyKg <= 0 || !sellRate || sellRate <= 0) {
+          showToast('Enter valid Buyer, Quantity and Selling Rate', 'error');
+          return;
+        }
+        if (qtyKg > totalAvail + 0.05) {
+          showToast(`Insufficient stock! Available: ${fmtNum(totalAvail, 2)} kg`, 'error');
+          return;
+        }
+
+        const payload = { date, buyer, productType, sourceMode, qtyKg, sellRate };
+        if (editId) {
+          const idx = appState.sales.findIndex((s) => s.id === editId);
+          if (idx !== -1) {
+            appState.sales[idx] = { id: editId, ...payload };
+            showToast(`Sale updated for ${buyer}`);
+          }
+          resetSaleEditMode();
+        } else {
+          appState.sales.push({ id: 's_' + Date.now(), ...payload });
+          showToast(`Sale recorded! ${fmtNum(qtyKg, 1)} kg deducted from stock`);
+          document.getElementById('sale-buyer').value = '';
+        }
+
+        saveState();
+        renderAll();
+      });
+
+      // Delegated Sale Edit & Delete
+      document.getElementById('sales-tbody').addEventListener('click', (e) => {
+        const editBtn = e.target.closest('.edit-sale-btn');
+        if (editBtn) {
+          startEditSale(editBtn.dataset.editSale);
+          return;
+        }
+        const delBtn = e.target.closest('.del-sale-btn');
+        if (!delBtn) return;
+        const id = delBtn.dataset.delSale;
+        openConfirmModal('Delete Sale Entry?', 'Deleting this sale will automatically restore the sold quantity back to your date & mixed stock.', () => {
+          appState.sales = appState.sales.filter((s) => s.id !== id);
+          if (document.getElementById('sale-edit-id').value === id) resetSaleEditMode();
+          saveState();
+          renderAll();
+          showToast('Sale deleted & stock restored', 'info');
+        });
+      });
+
+      // Reports & Backup Buttons
+      document.getElementById('btn-export-pur-csv').addEventListener('click', exportPurchasesCSV);
+      document.getElementById('btn-export-sale-csv').addEventListener('click', exportSalesCSV);
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        downloadFile(`uma_agro_backup_${getTodayISO()}.json`, JSON.stringify(appState, null, 2), 'application/json');
+        showToast('Full JSON backup downloaded');
+      });
+
+      document.getElementById('input-import-json').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || !Array.isArray(parsed.purchases) || !Array.isArray(parsed.sales)) {
+              showToast('Invalid Uma Agro backup file', 'error');
+              return;
+            }
+            appState = parsed;
+            saveState();
+            renderAll();
+            showToast('Backup restored successfully');
+          } catch (err) {
+            showToast('Could not read JSON file', 'error');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btn-load-demo').addEventListener('click', () => {
+        openConfirmModal('Reload Sample Data?', 'This will load Uma Agro sample lots across multiple weeks & months.', () => {
+          appState = createDemoState();
+          saveState();
+          renderAll();
+          showToast('Sample data reloaded');
+        });
+      });
+
+      document.getElementById('btn-clear-all').addEventListener('click', () => {
+        openConfirmModal('Clear All Entries?', 'All purchase lots and sales will be cleared so you can start a fresh company ledger.', () => {
+          appState = { purchases: [], sales: [] };
+          saveState();
+          renderAll();
+          showToast('All entries cleared', 'info');
+        });
+      });
+
+      // Modal Controls
+      document.getElementById('modal-cancel-btn').addEventListener('click', closeConfirmModal);
+      document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+        if (typeof pendingModalAction === 'function') pendingModalAction();
+        closeConfirmModal();
+      });
+    }
+
+    // ==================== BOOTSTRAP ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      const today = getTodayISO();
+      document.getElementById('calc-save-date').value = today;
+      document.getElementById('pur-date').value = today;
+      document.getElementById('sale-date').value = today;
+
+      initEvents();
+      renderCalculator();
+      updatePurchaseFormPreview();
+      switchTab('dashboard');
+    });
+  </script>
+</body>
+</html>
